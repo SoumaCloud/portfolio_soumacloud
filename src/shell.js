@@ -28,7 +28,7 @@ export function shell(page, body) {
 <meta property="og:title" content="${page.title}">
 <meta property="og:description" content="${page.about}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="${origin}/og.jpg">
+<meta property="og:image" content="${origin}/og-portrait.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="This site for AI agents">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
