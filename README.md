@@ -18,5 +18,5 @@ Plain HTML, CSS and JavaScript with WebGL2 shaders, built by Vite. No framework.
 | `resume/` | the résumé in LaTeX |
 | `tools/` | scripts that make the pictures and the data |
 
-The figure on the first screen is a public domain (CC0) drawing from [Public Domain Q](https://publicdomainq.net/young-man-0007697/).
-`tools/figure.mjs` cuts it out, tips the head back and adds the shoulders.
+The figure on the first screen is my portrait, cut out in `tools/art/figure.webp`.
+`tools/figure.mjs` turns it into the map that the page lights live.

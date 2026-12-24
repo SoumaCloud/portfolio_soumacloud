@@ -48,10 +48,10 @@ void main(){
   float L=smoothstep(.05,.84,l);
   vec3 lav=vec3(.80,.77,1.), blue=vec3(.42,.60,1.);
   vec3 cool=mix(blue,lav,smoothstep(-.5,.6,away.y*-1.));                 // lavender from above, blue from below
-  vec3 c=vec3(.006,.006,.010)+mix(blue,lav,L)*L*.030;                    // black, with just enough left to read his face
-  float strand=pow(edge,3.6)*L*L;                                        // light that slips between the outer strands
+  vec3 c=vec3(.006,.006,.010)+mix(blue,lav,L)*L*.012;                    // black: only his edges carry light
+  float strand=pow(edge,3.2)*L*L*1.25;                                   // light that slips between the outer strands
   c+=(uTint*warm*1.35+cool*.24*(1.-warm*.6))*strand;
-  float rim=smoothstep(.20,.015,h);
+  float rim=smoothstep(.25,.03,h);
   c+=rim*(cool*.42*(1.-warm*.7)+uTint*warm*1.35)*(.40+.60*smoothstep(0.,.25,l+.12))*mix(1.,.62,uDay);
   c+=smoothstep(.88,.97,l)*mix(cool*.30,uTint*1.25,clamp(.25+warm,0.,1.))*(.55+.45*sin(p.x*.03-p.y*.05+uT*.8+uLean.x*3.));      // wire or metal: anything drawn almost white
   // Code, only in the black cloth

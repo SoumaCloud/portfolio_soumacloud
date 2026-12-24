@@ -1,35 +1,35 @@
-// Turns tools/art/figure.jpg into public/boy-map.webp: brightness | cut-out | distance from the edge, side by side.
-// The picture is public domain (CC0): https://publicdomainq.net/young-man-0007697/. Only the shoulders are drawn here.
+// Turns tools/art/figure.webp (the portrait, already cut out) into public/boy-map.webp: brightness | cut-out | distance from the edge, side by side.
 // node tools/figure.mjs [out.webp]
 import assert from 'node:assert'; import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import { chromium } from 'playwright'
-const out = process.argv[2] ?? 'public/boy-map.webp', w = 1340, h = 1870, N = w * h, photo = 'data:image/jpeg;base64,' + fs.readFileSync('tools/art/figure.jpg', 'base64')
-const b = await chromium.launch(), p = await b.newPage()
-const [L, A] = (await p.evaluate(async ([w, h, photo]) => {
-  const make = (w, h, f = 'none') => { const g = new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true }); g.filter = f; g.imageSmoothingQuality = 'high'; return g }
+const out = process.argv[2] ?? 'public/boy-map.webp', w = 1340, h = 1870, N = w * h, art = 'data:image/webp;base64,' + fs.readFileSync('tools/art/figure.webp', 'base64')
+const b = await chromium.launch({ executablePath: process.env.CHROME }), p = await b.newPage()
+const [L, A] = (await p.evaluate(async ([w, h, art]) => {
+  const make = (f = 'none') => { const g = new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true }); g.filter = f; g.imageSmoothingQuality = 'high'; return g }
   const step = (a, b, v) => { v = Math.min(Math.max((v - a) / (b - a), 0), 1); return v * v * (3 - 2 * v) }
-  const img = new Image(); img.src = photo; await img.decode()
-  const PAD = 12, W = img.width * 3 + PAD * 2, H = img.height * 3 + PAD * 2, big = make(W, H); big.fillStyle = '#fff'; big.fillRect(0, 0, W, H); big.filter = 'blur(1.6px)'; big.drawImage(img, PAD, PAD, W - PAD * 2, H - PAD * 2)
-  const px = big.getImageData(0, 0, W, H).data, white = i => Math.min(px[i * 4], px[i * 4 + 1], px[i * 4 + 2]) > 214
-  // The paper is every white pixel that can be reached from the border, so the white of his eye stays
-  const paper = new Uint8Array(W * H), todo = [0]; paper[0] = 1
-  while (todo.length) { const i = todo.pop(), x = i % W; for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < W * H && !paper[j] && white(j)) { paper[j] = 1; todo.push(j) } }
-  const sheet = (f, blur) => { const g = make(W, H), d = g.createImageData(W, H); for (let i = 0; i < W * H; i++) { d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = f(i) * 255; d.data[i * 4 + 3] = 255 } g.putImageData(d, 0, 0); const o = make(W, H, `blur(${blur}px)`); o.drawImage(g.canvas, 0, 0); return o.getImageData(0, 0, W, H).data }
-  const cut = sheet(i => paper[i] ? 0 : 1, 5), blue = sheet(i => px[i * 4 + 2] > px[i * 4] + 50 ? 1 : 0, 9), brown = sheet(i => { const v = px[i * 4] * .3 + px[i * 4 + 1] * .59 + px[i * 4 + 2] * .11; return !paper[i] && px[i * 4] > px[i * 4 + 2] + 25 && v > 95 && v < 158 ? 1 : 0 }, 12), done = make(W, H), d = done.createImageData(W, H)
-  for (let i = 0; i < W * H; i++) {
-    const v = (px[i * 4] * .3 + px[i * 4 + 1] * .59 + px[i * 4 + 2] * .11) / 255, coat = step(.35, .6, blue[i * 4] / 255), drawn = 1 - step(.12, .40, v)      // drawn: the ink lines
-    const skin = step(.6, .72, v), hair = step(.18, .42, brown[i * 4] / 255) * (1 - skin), ink = .02 + .72 * hair      // ink turns into light on his hair
-    const face = (.30 + .32 * skin) * (1 - drawn) + ink * drawn, cloth = .02 + .24 * drawn
-    d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = (face * (1 - coat) + cloth * coat) * 255; d.data[i * 4 + 3] = step(.42, .58, cut[i * 4] / 255) * 255
+  const img = new Image(); img.src = art; await img.decode()
+  // The middle of his head lands where the page expects it (head in src/boy.js, times 2.5)
+  const K = .96, place = g => { g.translate(695 - 970 * K, 655 - 870 * K); g.scale(K, K) }
+  const read = f => { const g = make(); g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.filter = f; place(g); g.drawImage(img, 0, 0); return g.getImageData(0, 0, w, h).data }
+  const px = read('none'), soft = read('blur(9px)'), cut = make(); place(cut); cut.drawImage(img, 0, 0); const alpha = cut.getImageData(0, 0, w, h).data
+  const wide = make('blur(16px)'); place(wide); wide.drawImage(img, 0, 0); const body = wide.getImageData(0, 0, w, h).data      // low where a strand is thin
+  // The jacket: everything under the edge of the collar
+  const coat = make('blur(2px)'); place(coat); coat.fillStyle = '#fff'; coat.beginPath()
+  ;[[380, 1440], [480, 1370], [644, 1312], [668, 1414], [840, 1370], [1000, 1324], [1120, 1298], [1290, 1270], [1728, 1700], [1728, 2304], [0, 2304], [0, 1700]].forEach(q => coat.lineTo(...q)); coat.fill()
+  // His eye and brow are painted over: he is a silhouette, and only his edges are lit
+  const eye = make('blur(12px)'); place(eye); eye.beginPath(); eye.ellipse(705, 820, 135, 95, 0, 0, 7); eye.fill(); const plain = eye.getImageData(0, 0, w, h).data
+  const cloth = coat.getImageData(0, 0, w, h).data, lum = (d, i) => (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255
+  let l = '', a = ''; const lo = new Uint8Array(w * h), ao = new Uint8Array(w * h)
+  for (let i = 0; i < w * h; i++) {
+    const j = i * 4, v = lum(px, j), s = lum(soft, j), warm = (px[j] - px[j + 2]) / 255, on = cloth[j + 3] / 255
+    const skin = Math.max(step(.20, .36, s) * step(.10, .22, warm), plain[j + 3] / 255), ink = step(.015, .10, s - v)      // ink: lines darker than what is around them
+    const face = .64, hair = .22 + .52 * step(.10, .42, v) + .20 * step(.01, .09, v - s)
+    const jacket = .02 + .24 * ink
+    const thin = .45 + .55 * step(.35, .8, body[j + 3] / 255)      // thin strands stay darker, or the sun would fill them
+    lo[i] = Math.min((face * skin + hair * (1 - skin)) * (1 - on) * thin + jacket * on, .84) * 255; ao[i] = alpha[j + 3]
   }
-  done.putImageData(d, 0, 0)
-  const l = make(w, h), a = make(w, h), both = f => { f(l); f(a) }
-  // Shoulders, then the picture over them with his head tipped back a little
-  both(g => { g.fillStyle = g === a ? '#fff' : 'rgb(5,5,5)'; g.beginPath(); g.moveTo(250, 1120); g.bezierCurveTo(262, 1290, 214, 1370, 122, 1452); g.bezierCurveTo(44, 1530, 8, 1680, 0, 1870); g.lineTo(1340, 1870); g.bezierCurveTo(1326, 1680, 1284, 1520, 1150, 1420); g.bezierCurveTo(1030, 1340, 900, 1300, 850, 1180); g.lineTo(700, 1100); g.fill() })
-  l.strokeStyle = 'rgba(255,255,255,.14)'; l.lineWidth = 9; l.filter = 'blur(3px)'; l.beginPath(); l.moveTo(330, 1390); l.bezierCurveTo(300, 1520, 300, 1700, 320, 1870); l.moveTo(930, 1330); l.bezierCurveTo(1010, 1480, 1040, 1660, 1040, 1870); l.stroke(); l.filter = 'none'
-  both(g => { g.save(); g.translate(738, 508); g.rotate(9 * Math.PI / 180); g.scale(.625, .625); g.translate(-(PAD + 285 * 3), -(PAD + 225 * 3)); g.drawImage(done.canvas, 0, 0); g.restore() })
-  const pick = (g, k) => { const d = g.getImageData(0, 0, w, h).data; let s = ''; const o = new Uint8Array(w * h); for (let i = 0; i < o.length; i++) o[i] = d[i * 4 + k]; for (let i = 0; i < o.length; i += 32768) s += String.fromCharCode(...o.subarray(i, i + 32768)); return btoa(s) }
-  return [pick(l, 0), pick(a, 3)]
-}, [w, h, photo])).map(s => Buffer.from(s, 'base64')); await b.close()
+  for (let i = 0; i < w * h; i += 32768) { l += String.fromCharCode(...lo.subarray(i, i + 32768)); a += String.fromCharCode(...ao.subarray(i, i + 32768)) }
+  return [btoa(l), btoa(a)]
+}, [w, h, art])).map(s => Buffer.from(s, 'base64')); await b.close()
 
 // Distance in pixels to the nearest place outside him; the lower edge of the picture is not an edge of him
 const d = new Float32Array(N), relax = (i, j, c) => { if (d[j] + c < d[i]) d[i] = d[j] + c }
