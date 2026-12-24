@@ -144,7 +144,7 @@ async function start() {
 
   function finish() {
     if (!opening) return
-    opening = false; try { localStorage.opened = Date.now() } catch {}
+    opening = false
     root.classList.add('revealed'); root.classList.remove('opening', 'settling')
     s.write = 9; s.leave = 1; s.show = 1; s.rise = 1; $('#frost')?.remove()
   }
@@ -232,8 +232,8 @@ async function start() {
   addEventListener('pointerdown', () => { if (opening) finish() }, { passive: true })
   addEventListener('keydown', finish)
   addEventListener('wheel', finish, { passive: true })
-  // Pressing the name on the home page plays the opening again
-  if (home) $('.dock-name').addEventListener('click', () => { try { localStorage.removeItem('opened') } catch {} })
+  // Pressing the name, or Home, on the home page plays the opening again
+  if (home) for (const el of document.querySelectorAll('.dock-name, .dock-home')) el.addEventListener('click', () => { try { sessionStorage.again = 1 } catch {} })
   addEventListener('pagehide', () => { sessionStorage.sun = JSON.stringify([sun[0] / s.w, sun[1] / s.h, sun[2] / s.h]) })
   root.classList.add('live')
   if (ice) root.classList.add('iced')

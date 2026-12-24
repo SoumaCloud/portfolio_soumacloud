@@ -33,11 +33,12 @@ export function shell(page, body) {
 <link rel="alternate" type="text/plain" href="/llms.txt" title="This site for AI agents">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${page === home ? `<script>
-  // The opening plays on the first visit, and again once 15 minutes have passed. Not for a link into the page,
-  // and never for people who asked for less motion
-  let last = 0; try { last = +localStorage.opened || 0 } catch {}
-  if (Math.abs(Date.now() - last) > 15 * 60e3 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') history.replaceState(null, '', location.pathname)
+  // The opening plays every time someone opens or reloads the site, and when the way home is pressed on the home page.
+  // Not on the way back from another page of the site, not for a link into the page, and never for people who asked for less motion
+  const come = performance.getEntriesByType('navigation')[0]?.type
+  let again = false; try { again = !!sessionStorage.again; sessionStorage.removeItem('again') } catch {}
+  if ((again || come === 'reload' || come !== 'back_forward' && !document.referrer.startsWith(location.origin + '/')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (location.hash && come === 'reload') history.replaceState(null, '', location.pathname)
     if (!location.hash) document.documentElement.classList.add('opening')
   }
 </script>` : ''}
