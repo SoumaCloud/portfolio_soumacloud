@@ -47,8 +47,8 @@ ${page.poster ? '<link rel="preload" as="image" href="/boy-map.webp">\n' : ''}<s
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="dock glass">
-  <a class="dock-name" href="/"${page === home ? ' aria-current="page"' : ''}>Soumadip Patra</a>
-  <nav aria-label="Pages">${pages.map(p => `<a href="/${p.slug}"${p === page ? ' aria-current="page"' : page.id && p.slug === 'projects' ? ' aria-current="true"' : ''}>${p.icon}<span>${name(p)}</span></a>`).join('')}<a class="dock-play" href="/#play" aria-label="Play the mini game"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.500l12 7.500-12 7.500z"/></svg><span>Play</span></a></nav>
+  <a class="dock-name" href="/"${page === home ? ' aria-current="page"' : ''} title="Home">${home.icon}Soumadip Patra</a>
+  <nav aria-label="Pages"><a class="dock-home" href="/"${page === home ? ' aria-current="page"' : ''}>${home.icon}<span>Home</span></a>${pages.map(p => `<a href="/${p.slug}"${p === page ? ' aria-current="page"' : page.id && p.slug === 'projects' ? ' aria-current="true"' : ''}>${p.icon}<span>${name(p)}</span></a>`).join('')}<a class="dock-play" href="/#play" aria-label="Play the mini game"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.500l12 7.500-12 7.500z"/></svg><span>Play</span></a></nav>
 </header>
 <button class="switch" type="button" aria-pressed="false" aria-label="White theme"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path class="drip" d="M0-26H48V15C45 15 45 23 41 23S38 17 35 17 32 33 27 33 23 19 20 19 17 26 13 26 10 16 7 16 3 20 0 20Z"/></svg></button>
 <div class="mode glass" role="group" aria-label="Who is reading"><button type="button" aria-pressed="true">Human</button><button type="button" aria-pressed="false">Agent</button></div>

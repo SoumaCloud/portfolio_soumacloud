@@ -20,7 +20,7 @@ export const pages = [
 ]
 // One page for each project, lit in its colour
 export const details = work.map(p => ({ slug: `projects/${p.id}`, id: p.id, section: 'project', sun: [.80, .30, .15], color: p.color, title: p.name, about: `${p.line}. A project by Soumadip Patra.` }))
-export const home = { slug: 'index', section: 'home', poster: true, title: 'Soumadip Patra, backend and DevOps engineer', about: 'Soumadip Patra builds event-driven backends, runs them on Kubernetes, and sends fixes upstream to Kubeflow, Volcano Kthena, OneBusAway and Node.js. Builds BAiD at Froth Labs.' }
+export const home = { slug: 'index', section: 'home', poster: true, icon: icon('<path d="M4 11l8-7 8 7v9h-5.500v-5.500h-5V20H4z"/>'), title: 'Soumadip Patra, backend and DevOps engineer', about: 'Soumadip Patra builds event-driven backends, runs them on Kubernetes, and sends fixes upstream to Kubeflow, Volcano Kthena, OneBusAway and Node.js. Builds BAiD at Froth Labs.' }
 
 export const name = s => s.short ? `<span class="long">${s.label}</span><span class="short" aria-hidden="true">${s.short}</span>` : s.label
 
