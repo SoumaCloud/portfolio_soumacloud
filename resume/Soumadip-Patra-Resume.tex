@@ -1,0 +1,106 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=0.47in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=1.07]{newtxtext}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\linespread{1.08}
+\urlstyle{same}
+\hyphenpenalty=10000
+\emergencystretch=1em
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+% The space above each section stretches, so the text always ends at the bottom margin.
+\titlespacing*{\section}{0pt}{7pt plus 1fill}{4pt}
+\setlist[itemize]{leftmargin=13pt,itemsep=1.5pt,topsep=3pt,parsep=0pt,partopsep=0pt}
+\newcommand{\entry}[4]{%
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \textbf{#1} & #2\\
+    \textit{#3} & \textit{#4}
+  \end{tabularx}}
+\newcommand{\project}[3]{%
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    #1 & #2
+  \end{tabularx}\par
+  {\small #3}\par}
+
+% One A4 page, built with Tectonic. Checked against GitHub on 24 December 2026:
+% every skill listed is used in a public repository or a merged pull request.
+% Education, CGPA, the AKTE placing and the EKS deployment are the author's own statements.
+
+\begin{document}
+\begin{center}
+  {\LARGE\textbf{Soumadip Patra}}\\[3pt]
+  \small
+  \href{mailto:soum23dip@gmail.com}{soum23dip@gmail.com}
+  \enspace|\enspace
+  \href{https://www.linkedin.com/in/soumadip-patra-537632323/}{LinkedIn}
+  \enspace|\enspace
+  \href{https://github.com/SoumaCloud}{github.com/SoumaCloud}
+\end{center}
+\vspace{-7pt}
+
+\section{Education}
+\entry{Vellore Institute of Technology, Chennai}{2024 -- Present}
+  {B.Tech -- CSE (Cyber Physical Systems) -- CGPA: 8.71 / 10}{Chennai, India}
+\vspace{2pt}
+\entry{Delhi Public School, Sector 45, Gurgaon}{}
+  {Higher Secondary Education (Class X \& XII)}{Gurgaon, India}
+
+\section{Experience}
+\entry{Open Source Developer -- AI Infrastructure \& Cloud Native}{2026 -- Present}
+  {TypeScript, React, Go, Python, Kubernetes, Prometheus}{Remote}
+\smallskip
+
+Contributed fixes and tests to Kubeflow, Volcano Kthena, OneBusAway and Node.js. Fixed workspace deletion across namespaces, prevented workspaces from attaching PVCs already in use, and improved search by display and Kubernetes resource name. Added support for multiple ports in workspace images, with Jest and Cypress tests. Wrote Go tests for experiment archiving after partial Kubernetes or database failures, and worked on Spark UI service cleanup and updating the bundled kubectl. Improved error reporting in the inference router and tested tokenizer deployments on Kind. Fixed a monitoring issue where failed metric scrapes appeared healthy, and a stale mock timer in the Node.js test runner. Made Kubeflow Pipelines honor the caching setting of a single run, and kept rollout status accurate in Kthena until surge replicas retire. Worked with maintainers through reviews, issue discussions and CI checks.
+
+\section{Projects}
+\project{Avents -- AI Driven Event Processing System}{Jul 2026 -- Ongoing}
+  {Java, Spring Boot, Kafka, Kubernetes, AWS EKS\enspace|\enspace
+  \href{https://github.com/froth-labs/Avents}{GitHub Repository}}
+\begin{itemize}
+  \item Built a Java and Spring Boot pipeline on Kafka to ingest events, prepare data, run ML inference, detect anomalies and store results. Design targets: 10,000 events/s per node and p95 latency below 200 ms.
+  \item Packaged services with Docker and deployed them to AWS EKS using Terraform and Jenkins. Added Prometheus and Grafana dashboards for throughput, latency and service health.
+  \item Documented the system with use-case, activity, sequence, class, component, deployment and data-flow diagrams.
+\end{itemize}
+\vspace{2pt}
+\project{AKTE -- Adaptive Knowledge Transformation Engine}{2026}
+  {Python, AWS, Amazon Bedrock\enspace|\enspace
+  \href{https://github.com/SanmayAnand/AKTE-Adaptive-AI-for-Personalized-Knowledge-Transformation}{GitHub Repository}}
+\begin{itemize}
+  \item Built an AWS application that turns uploaded PDFs into study material and quizzes using Amazon Bedrock and RAG. The project placed in the Top 4 at AI for Bharat Hackathon 2026.
+  \item Set up S3 pre-signed uploads and Lambda triggers, along with DynamoDB, RDS, Lambda Layers, IAM policies and CloudWatch. Hosted the frontend on S3.
+\end{itemize}
+\vspace{2pt}
+\project{BAiD -- Shared Memory Infrastructure for AI Agents}{2026 -- Ongoing}
+  {Rust, HTTP APIs, Neo4j, S3, Caching\enspace|\enspace
+  \href{https://frothlabs.in}{Project Website}
+  \enspace|\enspace
+  \href{https://github.com/froth-labs/BAiD}{GitHub Repository}}
+\begin{itemize}
+  \item Working on a pre-alpha Rust service that connects AI agents to existing memory stores. It exposes \texttt{recall} and \texttt{remember} over HTTP and MCP, with Neo4j, S3 and in-memory adapters.
+  \item Tracks what each agent session has read and checks for writes based on outdated data. Supports reporting these writes or rejecting them in protect mode.
+  \item Uses a RAM cache, shares backend requests for concurrent cache misses, and trims results to a token budget. Predictive prefetching is experimental.
+\end{itemize}
+
+\section{Technical Skills}
+\textbf{Languages:} Java, Go, Python, Rust, TypeScript, JavaScript, C, SQL, Bash\\
+\textbf{Backend \& Databases:} Spring Boot, Node.js, REST APIs, Kafka, RabbitMQ, PostgreSQL, Redis, Neo4j\\
+\textbf{Cloud \& DevOps:} AWS (EKS, S3, Lambda, DynamoDB, RDS), Docker, Kubernetes, Terraform, Jenkins, GitHub Actions\\
+\textbf{Monitoring:} Prometheus, Grafana, CloudWatch\\
+\textbf{AI Infrastructure:} Kubeflow, Kthena, Amazon Bedrock, RAG\\
+\textbf{Testing:} JUnit, pytest, Go testing, Jest, Cypress, Kind
+
+\section{Achievements \& Certifications}
+\begin{itemize}
+  \item \textbf{Certified IBM DevOps, Agile and Design Thinking}, IBM Career Education Program (Jul 2026) --
+    \href{https://courses.ibmcep.cognitiveclass.ai/certificates/7d1c6181a70743cc816d57218a48b090}{\underline{View Certificate}}
+  \item \textbf{Top 4 Finalist -- AI for Bharat Hackathon 2026}, Student Track (AI for Learning \& Developer Productivity).
+\end{itemize}
+\end{document}

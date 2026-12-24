@@ -1,0 +1,68 @@
+.oss { --merged: var(--sun); --open: var(--lavender); --closed: #6f688a; overflow-x: clip }
+.oss .page-title { font-size: var(--h2); max-width: 16ch }
+
+/* State marks, shared by the chart, the filter and the list */
+.oss .merged { fill: var(--merged) }
+.oss .open { fill: none; stroke: var(--open); stroke-width: 2 }
+.oss .closed { fill: var(--closed) }
+.oss .key { flex: none; overflow: visible }
+
+.oss-filter { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: clamp(2.5rem, 5vw, 4rem) }
+.oss-filter label { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 0; font-size: var(--small); font-weight: 500; color: var(--mist); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); transition: background .25s, color .25s, box-shadow .25s }
+.oss-filter input { position: absolute; opacity: 0; pointer-events: none }
+.oss-filter label:hover { color: var(--moon) }
+.oss-filter label:has(:checked) { color: var(--moon); background: linear-gradient(rgb(var(--veil) / .2), rgb(var(--veil) / .1)); box-shadow: inset 0 1px 1px rgb(var(--veil) / .3), inset 0 0 0 1px rgb(var(--veil) / .1) }
+.oss-filter label:has(:focus-visible) { outline: 3px solid var(--sun); outline-offset: 3px }
+.oss-filter [data-n] { font-weight: 400 }
+.oss-note { color: var(--mist); font-size: var(--small); margin-top: 1.1rem; max-width: 66ch }
+
+.oss-chart { position: relative; margin-top: 1.6rem; touch-action: pan-y; -webkit-tap-highlight-color: transparent }
+.oss-chart > svg { width: 100%; height: auto; overflow: visible }
+.oss-chart text { fill: var(--mist); font-size: 13.5px; paint-order: stroke; stroke: var(--night); stroke-width: 6px; stroke-linejoin: round }
+.oss-chart .name { fill: var(--moon); font-size: 23px; font-weight: 600; font-family: var(--display) }
+.oss-chart .month { stroke: rgb(var(--lav) / .1) }
+.oss-chart .water { fill: url(#oss-water) }
+.oss-chart .surface { fill: none; stroke: rgb(var(--lav) / .45); stroke-width: 1.5 }
+.oss-chart .dot { transition: opacity .35s }
+.oss-chart .merged { fill: url(#oss-ink) }
+.oss-chart svg a:focus { outline: none } /* .hit draws the ring */
+.oss-chart:not([data-filter=reviewed]) .theirs, .oss-chart[data-filter=reviewed] .mine { display: none }
+.oss-chart[data-filter=merged] .dot:not(.merged), .oss-chart[data-filter=closed] .dot:not(.closed) { opacity: .16 }
+.oss-live .dot { pointer-events: none }
+.oss-live.waiting .dot { visibility: hidden }
+.oss-chart .hit { visibility: hidden }
+.oss-chart .hit.on { visibility: visible }
+.oss-chart .hit circle { fill: transparent; stroke: var(--moon); stroke-width: 2; cursor: pointer }
+.oss-chart .hit.key circle { stroke: var(--sun); stroke-width: 3 }
+
+.oss .oss-tip { --tint: rgb(16 12 32 / .82); position: absolute; z-index: 3; left: 0; top: 0; width: max-content; max-width: min(21rem, 100%); padding: .8rem 1.05rem .85rem; border-radius: 0; font-size: .86rem; line-height: 1.4; color: #d3cbe6; box-shadow: 0 10px 22px -14px rgb(0 0 0 / .8), inset 0 1px 1px rgb(var(--veil) / .28); pointer-events: none; opacity: 0; transition: opacity .18s }
+.oss .oss-tip.on { opacity: 1 }
+.oss-tip strong { display: block; color: var(--moon); font-size: .95rem; font-weight: 600; line-height: 1.32; margin-bottom: .25rem; overflow-wrap: anywhere }
+@media (hover: none) { .oss-tip::after { content: 'Tap again to open it on GitHub'; display: block; margin-top: .25rem } }
+
+.oss-split { display: grid; gap: 4.5rem clamp(3rem, 7vw, 7rem); margin-top: clamp(4rem, 7vw, 6.5rem) }
+.oss-picks ol { margin-top: 1.9rem; display: grid; gap: 2rem }
+.oss-picks a { font-size: 1.12rem; font-weight: 700; text-decoration-color: var(--lavender); text-decoration-thickness: 2px }
+.oss-picks a:hover, .oss-list li a:hover, .oss-stamp a:hover { color: var(--lavender) }
+.oss-picks p { margin-top: .45rem }
+.oss-picks .when, .oss-list li p, .oss-stamp { color: var(--mist); font-size: var(--small) }
+
+.oss-list ul { margin-top: 1.1rem }
+.oss-list li { display: flex; gap: .95rem; padding-block: .95rem; border-bottom: 1px solid var(--line) }
+.oss-list .key { margin-top: .4rem }
+.oss-list li div { min-width: 0 }
+.oss-list li a { text-decoration: none; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere }
+.oss-list li p { margin-top: .1rem }
+.oss-more { margin-top: 1.5rem; min-height: 2.75rem; padding: 0 1.35rem; border-radius: 0; font-size: var(--small); font-weight: 600; background: rgb(var(--veil) / .1); box-shadow: inset 0 1px 1px rgb(var(--veil) / .22); transition: background .25s }
+.oss-more:hover { background: rgb(var(--veil) / .18) }
+.oss-stamp { margin-top: 1.5rem }
+
+@media (min-width: 62rem) {
+  .oss-split { grid-template-columns: 5fr 7fr; align-items: start }
+}
+@media (max-width: 40rem) {
+  .oss-filter label { padding: 0 .9rem }
+  .oss-chart .name { font-size: 23px }
+}
+@media (prefers-reduced-motion: reduce) { .oss *, .oss *::after { transition: none !important } }
+@media (forced-colors: active) { .oss-filter label:has(:checked) { outline: 2px solid Highlight } }

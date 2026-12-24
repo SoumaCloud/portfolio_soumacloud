@@ -1,0 +1,11 @@
+.strengths .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2.5rem, 7vw, 7rem) }
+.strengths-head { position: sticky; top: 8rem; align-self: start }
+.strengths-head .button { margin-top: 2rem; color: var(--moon) }
+.strengths-list li { padding-block: 2.6rem; border-top: 1px solid var(--line) }
+.strengths-list li:first-child { padding-top: 0; border: 0 }
+.strengths-list h3 { font-size: clamp(1.5rem, 2.6vw, 2.3rem);  }
+.strengths-list p { margin-top: .9rem }
+.strengths-list .tools { color: var(--mist) }
+.strengths-list .proof a { color: var(--lavender) }
+.strengths-list { margin-top: 5.5rem }
+@media (max-width: 860px) { .strengths-list { margin-top: 0 } .strengths .wrap { grid-template-columns: 1fr } .strengths-head { position: static } }
