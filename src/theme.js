@@ -1,7 +1,7 @@
 // Black or white. Living black ooze pours out of the switch, swallows the page, and tears off in strands.
 import { context, fields, goo } from './gl.js'
 
-const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const root = document.documentElement, still = root.classList.contains('still')
 let scene = null, busy = false
 
 async function create() {
@@ -24,7 +24,7 @@ void main(){
   vec2 p=vec2(gl_FragCoord.x,uRes.y*uScale-gl_FragCoord.y)/uScale; float f=field(p);
   if(f<=0.){ o=vec4(0.,0.,0.,smoothstep(-.05,0.,f)*.35*(1.-uOut)); return; }                  // a soft shadow ahead of it
   float h=height(p); vec3 n=normalize(vec3(h-height(p+vec2(1.5,0.)),-(h-height(p+vec2(0.,1.5))),1.5));
-  o=vec4(goo(n,vec3(1.,.54,.17)),smoothstep(0.,.012,f));
+  o=vec4(goo(n,vec3(.96,.54,.21)),smoothstep(0.,.012,f));
 }`)
   document.body.append(canvas)
   const scale = Math.min(devicePixelRatio, 1.25)
@@ -49,7 +49,7 @@ export function setupTheme(button) {
   const set = white => {
     if (white) root.dataset.theme = 'light'; else delete root.dataset.theme
     try { localStorage.theme = white ? 'light' : 'dark' } catch {}
-    document.querySelector('meta[name=theme-color]').content = white ? '#f7f6f9' : '#020203'
+    document.querySelector('meta[name=theme-color]').content = white ? '#edebe6' : '#000000'
     label(); dispatchEvent(new Event('themechange'))
   }
   const label = () => button.setAttribute('aria-pressed', root.dataset.theme === 'light')

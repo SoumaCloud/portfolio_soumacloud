@@ -2,9 +2,12 @@
 // is:public matters: without it a run with GITHUB_TOKEN could list private repositories.
 const UPSTREAM = 'is:pr is:public -user:SoumaCloud -org:froth-labs -user:soumadipcodeEnthusiast'
 export const QUERIES = {
-  authored: `author:SoumaCloud ${UPSTREAM}`,
+  authored: `author:SoumaCloud is:merged ${UPSTREAM}`,
   reviewed: `reviewed-by:SoumaCloud -author:SoumaCloud ${UPSTREAM}`
 }
+
+// The words with which GitHub closes an issue when a pull request is merged: 'Fixes #12', 'closes owner/repo#12' or with the full address
+const CLOSES = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+(?:([\w.-]+\/[\w.-]+)?#(\d+)|https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/issues\/(\d+))/gi
 
 export function toPR(item) {
   const repo = item.repository_url.split('/').slice(-2).join('/')
@@ -17,18 +20,14 @@ export function toPR(item) {
     state: merged ? 'merged' : item.state === 'open' ? 'open' : 'closed',
     created: item.created_at,
     closed: merged ?? item.closed_at ?? null,
-    author: item.user?.login ?? 'ghost'
+    author: item.user?.login ?? 'ghost',
+    issues: [...new Set([...(item.body ?? '').matchAll(CLOSES)].map(m => `${m[1] ?? m[3] ?? repo}#${m[2] ?? m[4]}`))]
   }
 }
 
-export function count({ authored, reviewed }) {
-  const n = { all: authored.length, merged: 0, closed: 0, reviewed: reviewed.length }
-  for (const pr of authored) n[pr.state]++
-  return n
-}
-
-// The site shows finished work only: my own pull requests appear once they are merged or closed
-export const finished = prs => prs.filter(pr => pr.state !== 'open')
+// The site shows what is finished: my merged pull requests, the issues they closed, and the work of others that I reviewed
+export const finished = prs => prs.filter(pr => pr.state === 'merged')
+export const count = ({ authored, reviewed }) => ({ merged: finished(authored).length, issues: new Set(finished(authored).flatMap(pr => pr.issues ?? [])).size, reviewed: reviewed.length })
 
 // Newer copies of a pull request replace older ones; newest first
 export const merge = (old, fresh) => [...new Map([...old, ...fresh].map(pr => [pr.url, pr])).values()]

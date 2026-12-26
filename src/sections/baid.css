@@ -1,18 +1,17 @@
 /* ---- The one sheet, used for the demo and the recording here and for every project ---- */
 .sheet.glass {
-  --tint: rgb(14 11 24 / .92);
+  --tint: rgb(10 10 11 / .92);
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 .sheet.glass::after { z-index: 2 }
 .baid .lede { font-size: clamp(1.2rem, 1.75vw, 1.6rem); line-height: 1.42; max-width: 46ch }
 
-.demo.glass { background: linear-gradient(135deg, rgb(255 255 255 / .06), transparent 30%), var(--tint) }      /* a pane this large stays black */
 .demo { margin-top: clamp(3rem, 6vw, 5rem); padding: clamp(1.1rem, 2.6vw, 2.25rem) }
 .demo-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem }
-.modes { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border: 0; padding: .28rem; background: rgb(0 0 0 / .4); box-shadow: inset 0 1px 3px rgb(0 0 0 / .6), inset 0 0 0 1px var(--line) }
+.modes { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 0; padding: .28rem; background: rgb(0 0 0 / .4); box-shadow: inset 0 1px 3px rgb(0 0 0 / .6) }
 .modes::before {                       /* the glass thumb */
   content: ''; position: absolute; inset: .28rem auto .28rem .28rem; width: calc((100% - .56rem) / 3);
-  background: linear-gradient(rgb(var(--lav) / .42), rgb(var(--lav) / .20)); box-shadow: inset 0 1px 1px rgb(255 255 255 / .5), 0 4px 12px rgb(0 0 0 / .4);
+  background: var(--on); box-shadow: var(--on-glow);
   transition: translate .45s var(--ease);
 }
 .modes:has([value=report]:checked)::before { translate: 100% }
@@ -23,28 +22,28 @@
 .modes input { position: absolute; inset: 0; opacity: 0; cursor: pointer }
 
 .scene { position: relative; display: grid; grid-template-columns: 13rem minmax(0, 23rem) 13rem; justify-content: space-between; align-items: center; padding-block: clamp(3.4rem, 6vw, 4.9rem) }
-.scene::before { content: ''; position: absolute; inset: 50% 12rem auto; border-top: 1px dashed rgb(var(--lav) / .3) }   /* the line the writes travel */
+.scene::before { content: ''; position: absolute; inset: 50% 12rem auto; border-top: 1px dashed rgb(var(--veil) / .3) }   /* the line the writes travel */
 .scene .who { font-weight: 700; font-size: 1.2rem }
 .scene dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem }
 .scene dt { color: var(--mist) }
 .scene dd { font-weight: 700 }
 .agent { position: relative }
-.copy { margin-top: .6rem; padding: .75rem 1.1rem; background: #141a30; box-shadow: inset 0 1px 1px rgb(255 255 255 / .16), inset 0 0 0 1px var(--line); transition: opacity .4s }
+.copy { margin-top: .6rem; padding: .75rem 1.1rem; background: #161617; box-shadow: inset 0 1px 1px rgb(255 255 255 / .16), inset 0 0 0 1px var(--line); transition: opacity .4s }
 .agent .note { margin-top: .5rem; font-size: var(--small); color: var(--mist); min-height: 1.5em }
 .agent.empty .copy { opacity: .4 }
 .agent.stale .copy { box-shadow: inset 0 0 0 1.5px var(--sun) }
 .agent.stale .note { color: var(--sun) }
-.record { position: relative; padding: 1.2rem 1.6rem 1.3rem; background: linear-gradient(160deg, #3c5090, #141c3a); box-shadow: inset 0 1px 1px rgb(255 255 255 / .4), 0 24px 50px -20px #000 }
+.record { position: relative; padding: 1.2rem 1.6rem 1.3rem; background: #2b2b2d; box-shadow: inset 0 1px 1px rgb(255 255 255 / .3), 0 24px 50px -20px #000 }
 .record dl { margin-top: .4rem }
 .record .who { display: flex; justify-content: space-between; gap: 1rem; font-size: 1.1rem }
-.record .who span, .record dt { color: #c9d2ee; font-weight: 400 }
+.record .who span, .record dt { color: #c8c8cb; font-weight: 400 }
 .record dd, .sunk { font-size: clamp(1.9rem, 2.9vw, 2.6rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.18 }
-.guard { position: absolute; inset: -1.5rem; border: 1.5px dashed rgb(174 166 196 / .4); transition: border-color .5s, box-shadow .5s; pointer-events: none }
+.guard { position: absolute; inset: -1.5rem; border: 1.5px dashed rgb(255 255 255 / .32); transition: border-color .5s, box-shadow .5s; pointer-events: none }
 .guard span { position: absolute; bottom: 100%; left: 0; padding-bottom: .4rem; font-size: 1.02rem; font-weight: 500; color: var(--mist); white-space: nowrap }
-[data-mode=report] .guard, [data-mode=protect] .guard { border: 1.5px solid var(--lavender); box-shadow: inset 0 0 26px rgb(var(--lav) / .16) }
-[data-mode=protect] .guard { border-width: 4px; box-shadow: inset 0 0 26px rgb(var(--lav) / .3), 0 0 34px -4px rgb(var(--lav) / .34) }
+[data-mode=report] .guard, [data-mode=protect] .guard { border: 1.5px solid var(--lavender); box-shadow: inset 0 0 26px rgb(from var(--lavender) r g b / .16) }
+[data-mode=protect] .guard { border-width: 4px; box-shadow: inset 0 0 26px rgb(from var(--lavender) r g b / .28), 0 0 34px -4px rgb(from var(--lavender) r g b / .34) }
 [data-mode=report] .guard span, [data-mode=protect] .guard span { color: var(--lavender) }
-.packet { position: absolute; left: 0; top: 0; z-index: 3; padding: .36rem .95rem; font-weight: 700; font-size: 1.05rem; white-space: nowrap; background: var(--mark); color: var(--ink); will-change: transform }
+.packet { position: absolute; left: 0; top: 0; z-index: 3; padding: .36rem .95rem; font-weight: 700; font-size: 1.05rem; white-space: nowrap; background: var(--moon); color: var(--ink); will-change: transform }
 .packet.stale { background: var(--sun) }
 .sunk { position: absolute; z-index: 2; pointer-events: none }
 
@@ -52,9 +51,9 @@
 .told { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem }
 .say { font: 600 clamp(1.6rem, 2.6vw, 2.3rem)/1.18 var(--display); letter-spacing: -.01em; min-height: 3.3em; max-width: 21ch }
 .reply > p { color: var(--mist) }
-.reply pre { margin-top: .5rem; min-height: 12.4em; font: .84rem/1.55 var(--mono); color: #d8def0; white-space: pre-wrap; overflow-wrap: anywhere }
+.reply pre { margin-top: .5rem; min-height: 12.4em; font: .84rem/1.55 var(--mono); color: #d6d6d8; white-space: pre-wrap; overflow-wrap: anywhere }
 .reply b { font-weight: 500; color: var(--sun) }
-.demo details { color: #cfcddc }
+.demo details { color: var(--soft) }
 .demo summary { width: fit-content; min-height: 2.75rem; align-content: center; cursor: pointer; font-weight: 500 }
 .demo details ul { display: grid; gap: .5rem; margin-top: .8rem }
 .aside { margin-top: 1rem; color: var(--mist) }
@@ -74,7 +73,7 @@
 }
 @media (max-width: 56rem) {            /* agents side by side, the record under them */
   .scene { grid-template-columns: 1fr 1fr; gap: 5.2rem 1rem; align-items: start; padding: 2rem 0 3rem }
-  .modes label { padding: 0 .45rem }
+  .modes label { padding: 0; font-size: .92rem }
   .modes { flex: 1; max-width: 22rem }
   .scene::before { display: none }
   .agent[data-who=b] { order: 1 }
@@ -82,10 +81,8 @@
   .guard { inset: -1.1rem }
   .copy { padding: .7rem .9rem }
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .site .screen { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 45% }
-    @keyframes rise { from { transform: scale(.86) } }
-  }
+@supports (animation-timeline: view()) {
+  .site .screen { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 45% }
+  @keyframes rise { from { transform: scale(.86) } }
 }
 @media (prefers-reduced-transparency: reduce) { .sheet.glass { background: var(--dusk); backdrop-filter: none } }

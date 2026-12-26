@@ -1,4 +1,4 @@
-import { baid, picture, to, work } from '../work.js'
+import { baid, picture, to, work, tone } from '../work.js'
 
 export default page => {
   const p = work.find(w => w.id === page.id), next = work[work.indexOf(p) + 1] ?? baid
@@ -7,9 +7,9 @@ export default page => {
   <header class="wrap project-head">
     <a class="back" href="/projects">All projects</a>
     <h1 class="page-title">${p.name}</h1>
-    <p class="project-line">${p.say}</p>
-    <p class="lede">${p.line}. ${p.text}</p>
-    <a class="button button-main" href="https://github.com/${p.repo}">Read the code</a>
+    <p class="project-line">${p.line}</p>
+    <p class="lede">${p.text}</p>
+    <a class="button button-main" href="https://github.com/${p.repo}">Code on GitHub</a>
   </header>
   <div class="wrap"><div class="art glass">${picture(p, `fetchpriority="high" alt="${p.alt}"`)}</div></div>
   <div class="wrap"><div class="show glass ${p.id}-show">${p.art}</div></div>
@@ -22,5 +22,5 @@ export default page => {
     ${p.limits ? `<p class="limits">${p.limits}</p>` : ''}
   </div>
 </article>
-<footer class="next" style="--c:${next.color}"><a class="wrap" href="${to(next)}"><span>Next project</span><strong>${next.name}</strong><span>${next.line}</span></a></footer>`
+<footer class="next" style="${tone(next)}"><a class="wrap" href="${to(next)}"><span>Next project</span><strong>${next.name}</strong><span>${next.line}</span></a></footer>`
 }

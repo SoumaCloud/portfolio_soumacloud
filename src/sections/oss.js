@@ -16,25 +16,24 @@ export const PICKS = [
 ]
 
 const FILTERS = {
-  all: ['All', 'Merged and closed, latest first'],
   merged: ['Merged', 'Merged, latest first'],
-  closed: ['Closed', 'Closed without merging, latest first'],
   reviewed: ['Reviewed', 'Written by others, reviewed by me']
 }
+const mine = pr => pr.author === 'SoumaCloud'
 
 // The date line under a title and in the tooltip
 export function phrase(pr) {
-  const by = pr.author === 'SoumaCloud' ? '' : `, written by ${pr.author}`
-  if (pr.state === 'open') return `Reviewed in ${pr.repo}${by}`
-  return `${pr.state === 'merged' ? 'Merged into' : 'Closed in'} ${pr.repo} on ${day(pr.closed)}${by}`
+  if (!mine(pr)) return `Reviewed in ${pr.repo}, written by ${pr.author}`
+  const closed = (pr.issues ?? []).map(i => i.replace(pr.repo, ''))
+  return `Merged into ${pr.repo} on ${day(pr.closed)}${closed.length ? `, closed ${new Intl.ListFormat('en-GB').format(closed)}` : ''}`
 }
 
-export const select = (data, filter) => filter === 'reviewed' ? data.reviewed : data.authored.filter(pr => filter === 'all' || pr.state === filter)
+export const select = (data, filter) => filter === 'reviewed' ? data.reviewed : data.authored
 
 // Where the merged ones went, most first
 const owner = pr => pr.repo.split('/')[0]
 export function places(data) {
-  const merged = Object.entries(Object.groupBy(data.authored.filter(pr => pr.state === 'merged'), owner)).sort((a, b) => b[1].length - a[1].length)
+  const merged = Object.entries(Object.groupBy(data.authored, owner)).sort((a, b) => b[1].length - a[1].length)
   return new Intl.ListFormat('en-GB').format(merged.map(([org]) => NAMES[org] ?? org))
 }
 
@@ -64,22 +63,17 @@ export function layout(data, width) {
   const maxCol = Math.floor(span / pitch)
 
   // A project gets its own lane once something of mine is merged there
-  const own = new Set(data.authored.filter(pr => pr.state === 'merged').map(owner))
+  const own = new Set(data.authored.map(owner))
   const lanes = Object.entries(Object.groupBy(all, pr => own.has(owner(pr)) ? owner(pr) : ''))
-    .map(([key, prs]) => ({ key, mine: prs.filter(pr => pr.author === 'SoumaCloud'), theirs: prs.filter(pr => pr.author !== 'SoumaCloud') }))
+    .map(([key, prs]) => ({ key, mine: prs.filter(mine), theirs: prs.filter(pr => !mine(pr)) }))
     .sort((a, b) => !a.key - !b.key || b.mine.length - a.mine.length)
 
   let y = 0
   for (const lane of lanes) {
-    const place = (prs, dir, theirs) => pile(prs, x, pitch, maxCol, wide ? 2 : 3)
-      .map(d => ({ ...d, theirs, x: pad + d.col * pitch, y: dir * (r + 3 + d.row * pitch) }))
-    const under = prs => [...prs.filter(pr => pr.state === 'open'), ...prs.filter(pr => pr.state === 'closed')]
-    lane.dots = [lane.mine, lane.theirs].flatMap((prs, i) => [
-      ...place(prs.filter(pr => pr.state === 'merged'), -1, i === 1),
-      ...place(under(prs), 1, i === 1)
-    ])
+    lane.dots = [lane.mine, lane.theirs].flatMap((prs, i) => pile(prs, x, pitch, maxCol, wide ? 2 : 3)
+      .map(d => ({ ...d, theirs: i === 1, x: pad + d.col * pitch, y: -(r + 3 + d.row * pitch) })))
     lane.above = Math.max(wide ? 46 : 62, ...lane.dots.map(d => -d.y + r + 4))
-    lane.below = Math.max(pitch * 2, ...lane.dots.map(d => d.y + r + 6))
+    lane.below = pitch * 3
     lane.y = y + lane.above
     y = lane.y + lane.below + (wide ? 16 : 14)
   }
@@ -94,27 +88,20 @@ export function layout(data, width) {
   return { width, height: y + 24, floor: y, r, wide, lanes, months }
 }
 
-const mark = (state, r, theirs) => {
-  const s = state === 'merged' ? r : r - 1
-  return theirs
-    ? `<rect x="${-s * .82}" y="${-s * .82}" width="${s * 1.64}" height="${s * 1.64}" rx="1" transform="rotate(45)"/>`
-    : `<circle r="${s}"/>`
-}
+const mark = (r, theirs) => theirs ? `<path d="M0 ${1 - r}L${r - 1} 0L0 ${r - 1}L${1 - r} 0Z"/>` : `<circle r="${r}"/>`
 
 // The water runs past both sides of the plot, out to the edges of the page
 export function chart(l, bleed = 1200) {
-  const merged = prs => prs.filter(pr => pr.state === 'merged').length
   const lane = ({ key, mine, theirs, dots, above, y, below }, i) => `
     <g class="lane" transform="translate(0 ${y})">
       <path class="water" d="M${-bleed} 0H${l.width + bleed}V${below}H${-bleed}Z"/><path class="surface" d="M${-bleed} 0H${l.width + bleed}"/>
       <text y="${l.wide ? -24 : -34}"><tspan class="name">${esc(key ? NAMES[key] ?? key : 'Other projects')}</tspan>
-        ${[['mine', merged(mine) ? `${merged(mine)} merged` : `${mine.length} closed`], ['theirs', `${theirs.length} reviewed`]]
+        ${[['mine', `${mine.length} merged`], ['theirs', `${theirs.length} reviewed`]]
           .map(([who, text]) => `<tspan class="${who}" ${l.wide ? 'dx="10"' : 'x="0" dy="17"'}>${text}</tspan>`).join('')}</text>
-      ${dots.map((d, j) => `<a class="dot ${d.pr.state} ${d.theirs ? 'theirs' : 'mine'}" data-dot="${i}.${j}" href="${esc(d.pr.url)}" tabindex="-1" aria-label="${esc(`${d.pr.title}. ${phrase(d.pr)}`)}" transform="translate(${d.x} ${d.y})">${mark(d.pr.state, l.r, d.theirs)}</a>`).join('')}
+      ${dots.map((d, j) => `<a class="dot ${d.theirs ? 'theirs' : 'mine'}" data-dot="${i}.${j}" href="${esc(d.pr.url)}" tabindex="-1" aria-label="${esc(`${d.pr.title}. ${phrase(d.pr)}`)}" transform="translate(${d.x} ${d.y})">${mark(l.r, d.theirs)}</a>`).join('')}
     </g>`
   return `<svg viewBox="0 0 ${l.width} ${l.height}" role="group" aria-label="Pull requests over time, one row per project. The list below has the same pull requests.">
-    <defs><linearGradient id="oss-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b8ff" stop-opacity=".13"/><stop offset="1" stop-color="#c9b8ff" stop-opacity="0"/></linearGradient>
-    <radialGradient id="oss-ink" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".55" stop-color="#f2b93b"/></radialGradient></defs>
+    <defs><linearGradient id="oss-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
     ${l.months.map(m => `<path class="month" d="M${m.x} 0V${l.floor}"/><text class="tick" x="${m.x}" y="${l.floor + 18}">${m.label}</text>`).join('')}
     ${l.lanes.map(lane).join('')}
   </svg>`
@@ -122,17 +109,17 @@ export function chart(l, bleed = 1200) {
 
 // ---- List ----
 
-const key = (state, theirs) => `<svg class="key ${state}" viewBox="-8 -8 16 16" width="16" height="16" aria-hidden="true">${mark(state, 6, theirs)}</svg>`
+const key = theirs => `<svg class="key ${theirs ? 'theirs' : 'mine'}" viewBox="-8 -8 16 16" width="16" height="16" aria-hidden="true">${mark(6, theirs)}</svg>`
 
 export const latest = prs => [...prs].sort((a, b) => (b.closed ?? b.created).localeCompare(a.closed ?? a.created))
 
 export const rows = prs => prs.map(pr => `
-  <li>${key(pr.state, pr.author !== 'SoumaCloud')}<div><a href="${esc(pr.url)}">${esc(pr.title)}</a><p>${esc(phrase(pr))}</p></div></li>`).join('')
+  <li>${key(!mine(pr))}<div><a href="${esc(pr.url)}">${esc(pr.title)}</a><p>${esc(phrase(pr))}</p></div></li>`).join('')
 
 export const heading = filter => FILTERS[filter][1]
 export const note = filter => filter === 'reviewed'
-  ? 'Each diamond is a pull request someone else wrote and I reviewed, placed by the date they opened it.'
-  : 'Each drop is one finished pull request, placed by the date I started it. Busy days spread sideways. Merged ones float. Grey ones, under the water, were closed without merging.'
+  ? 'Each diamond is a pull request someone else wrote and I reviewed, placed by the date they started it.'
+  : 'Each dot is one merged pull request, placed by the date I started it.'
 export const stamp = updated => `Counted from GitHub’s public search on ${day(updated)} at ${updated.slice(11, 16)} UTC.`
 
 export default () => {
@@ -141,28 +128,33 @@ export default () => {
   return `
 <section id="open-source" class="section oss" aria-labelledby="oss-title">
   <div class="wrap">
-    <h1 class="page-title" id="oss-title">${num('merged')} pull requests merged into projects I don’t own</h1>
-    <p class="lede">They went into <span class="oss-places">${esc(places(snapshot))}</span>. Another ${num('closed')} were closed without merging, and I have reviewed ${num('reviewed')} from other people.</p>
+    <h1 class="page-title" id="oss-title">Open <mark>source</mark></h1>
+    <p class="lede">I send fixes to <mark class="oss-places">${esc(places(snapshot))}</mark>, and review what others send there.</p>
+    <dl class="oss-numbers">
+      <div><dt>pull requests merged</dt><dd>${num('merged')}</dd></div>
+      <div><dt>issues closed by merging them</dt><dd>${num('issues')}</dd></div>
+      <div><dt>pull requests by others reviewed</dt><dd>${num('reviewed')}</dd></div>
+    </dl>
 
     <fieldset class="oss-filter" disabled>
       <legend class="sr">Which pull requests to show</legend>
-      ${Object.entries(FILTERS).map(([k, [label]], i) => `<label><input type="radio" name="oss-filter" value="${k}"${i ? '' : ' checked'}>${k === 'all' ? '' : key(k === 'reviewed' ? 'open' : k, k === 'reviewed')}<span>${label}</span> ${num(k)}</label>`).join('')}
+      ${Object.entries(FILTERS).map(([k, [label]], i) => `<label><input type="radio" name="oss-filter" value="${k}"${i ? '' : ' checked'}>${key(k === 'reviewed')}<span>${label}</span> ${num(k)}</label>`).join('')}
     </fieldset>
-    <p class="oss-note">${note('all')}</p>
-    <div class="oss-chart" data-filter="all">${chart(layout(snapshot, 1248))}</div>
+    <p class="oss-note">${note('merged')}</p>
+    <div class="oss-chart" data-filter="merged">${chart(layout(snapshot, 1248))}</div>
 
     <div class="oss-split">
       <div class="oss-picks">
-        <h3>Four fixes to start with</h3>
+        <h3>Selected fixes</h3>
         <ol>${picks.map(([pr, name, text]) => `
           <li><a href="${esc(pr.url)}">${name}</a><p>${text}</p><p class="when">${esc(phrase(pr))}</p></li>`).join('')}
         </ol>
       </div>
       <div class="oss-list">
-        <h3 aria-live="polite">${heading('all')}</h3>
+        <h3 aria-live="polite">${heading('merged')}</h3>
         <ul>${rows(latest(snapshot.authored).slice(0, PREVIEW))}</ul>
         <button type="button" class="oss-more" hidden></button>
-        <p class="oss-stamp"><span>${stamp(snapshot.updated)}</span> <a href="https://github.com/search?type=pullrequests&amp;q=${encodeURIComponent(`${QUERIES.authored} is:closed`)}">Run the same search on GitHub</a></p>
+        <p class="oss-stamp"><span>${stamp(snapshot.updated)}</span> <a href="https://github.com/search?type=pullrequests&amp;q=${encodeURIComponent(QUERIES.authored)}">Run the same search on GitHub</a></p>
       </div>
     </div>
   </div>

@@ -1,4 +1,4 @@
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const still = document.documentElement.classList.contains('still')
 const wait = ms => new Promise(r => setTimeout(r, ms))
 
 const stale = `<b>"stale_writes"</b>: [
@@ -9,14 +9,14 @@ const stale = `<b>"stale_writes"</b>: [
 // Each step may send a packet, then changes what is on screen. a, b and record are [version, plan, seats]; seats and plan show the edit.
 const read = { say: 'Both agents read the same record.', send: [['record', 'a', 'Read'], ['record', 'b', 'Read']], a: [1, 'Basic', 10], b: [1, 'Basic', 10] }
 const upgrade = { say: 'Agent B moves the plan to Pro.', send: [['b', 'record', 'Plan: Pro']], b: [2, 'Pro', 10], record: [2, 'Pro', 10] }
-const old = { say: 'Agent A adds seats, but writes its whole old copy back.', send: [['a', 'record', 'Basic, 25 seats', 'stale']], a: [3, 'Basic', 25], record: [3, 'Basic', 25], sinks: 'Pro' }
+const old = { say: 'Agent A adds seats and saves its whole old copy.', send: [['a', 'record', 'Basic, 25 seats', 'stale']], a: [3, 'Basic', 25], record: [3, 'Basic', 25], sinks: 'Pro' }
 export const stories = {
-  off: [read, upgrade, { ...old, end: 'Agent B’s change is gone, and nothing says so.', reply: '200 OK\n{ "version": 3 }' }],
-  report: [read, upgrade, { ...old, end: 'The write lands, but now everyone can see what it overwrote.', reply: `200 OK\n{ "version": 3,\n  ${stale} }` }],
+  off: [read, upgrade, { ...old, end: 'Agent B’s change is lost, and there is no error.', reply: '200 OK\n{ "version": 3 }' }],
+  report: [read, upgrade, { ...old, end: 'The write is saved, and the reply shows what it overwrote.', reply: `200 OK\n{ "version": 3,\n  ${stale} }` }],
   protect: [read, upgrade,
     { ...old, send: [['a', 'record', 'Basic, 25 seats', 'refused']], a: null, record: null, sinks: null, reply: `409 Conflict\n{ "error": {\n  "code": "stale_write",\n  ${stale} } }` },
     { say: 'Refused. Agent A reads the record again.', send: [['record', 'a', 'Read']], a: [2, 'Pro', 10] },
-    { say: 'Then it writes on top.', send: [['a', 'record', 'Pro, 25 seats']], a: [3, 'Pro', 25], record: [3, 'Pro', 25], end: 'The stale write is refused, and both changes are kept.' }]
+    { say: 'Then it writes again, from the current version.', send: [['a', 'record', 'Pro, 25 seats']], a: [3, 'Pro', 25], record: [3, 'Pro', 25], end: 'The stale write is refused, and both changes are kept.' }]
 }
 
 function setupDemo(demo) {
@@ -52,7 +52,7 @@ function setupDemo(demo) {
     const frames = kind === 'refused'
       ? [{ transform: at(0, .6), opacity: 0 }, { transform: at(0), opacity: 1, offset: .15 }, { transform: at(hit), opacity: 1, offset: .55, easing: 'ease-out' }, { transform: at(hit * .45), opacity: 1, offset: .82 }, { transform: at(hit * .4, .9), opacity: 0 }]
       : [{ transform: at(0, .6), opacity: 0 }, { transform: at(0), opacity: 1, offset: .2 }, { transform: at(.94), opacity: 1, offset: .88 }, { transform: at(1, .8), opacity: 0 }]
-    if (kind === 'refused') setTimeout(() => $('.guard').animate([{ boxShadow: '0 0 0 3px #ffd3a1, 0 0 60px #ffd3a188' }, {}], { duration: 900, easing: 'ease-out' }), 820)
+    if (kind === 'refused') setTimeout(() => $('.guard').animate([{ boxShadow: '0 0 0 3px #f58a36, 0 0 60px #f58a3688' }, {}], { duration: 900, easing: 'ease-out' }), 820)
     await chip.animate(frames, { duration: kind === 'refused' ? 1500 : 1050, easing: 'ease-in-out', fill: 'both' }).finished
     chip.remove()
   }

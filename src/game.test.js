@@ -8,6 +8,11 @@ test('nobody at the keyboard: three bugs fall and it ends', () => {
   const g = create(2); run(g, 60)
   assert.equal(g.over, true); assert.equal(g.lives, 0); assert.ok(g.t < 20, `took ${g.t} s`)
 })
+test('two bugs landing together on the last life leave 0, not -1', () => {
+  const g = create(2); g.lives = 1; g.next = 9
+  for (const x of [.5, 1]) g.items.push({ kind: 'bug', x, y: 1.2, vx: 0, vy: 1, r: 0, spin: 0 })
+  tick(g, 1 / 60); assert.equal(g.lives, 0); assert.equal(g.over, true)
+})
 test('cutting every bug and sparing prod never loses', () => {
   const g = create(2); run(g, 90, g => g.items.filter(b => b.kind === 'bug' && b.y < .6).forEach(b => cut(g, b)))
   assert.equal(g.over, false); assert.equal(g.lives, LIVES); assert.ok(g.score > 80)

@@ -5,7 +5,7 @@ import { createBlade, GOLD } from './blade.js'
 
 const REST = 26, PAD = 4, UNIT = 560, TAG = 68      // UNIT: pixels in one unit of the blade
 export function follow() {
-  if (!matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return
   const root = document.documentElement, add = (tag, cls) => { const el = document.body.appendChild(Object.assign(document.createElement(tag), { className: cls })); el.ariaHidden = 'true'; return el }
   const canvas = add('canvas', 'trail'), k = canvas.getContext('2d'), blade = createBlade(k), el = add('i', 'cursor'), scale = Math.min(devicePixelRatio, 1.5), home = root.classList.contains('is-home')
   const now = { x: 0, y: 0, w: REST, h: REST }, plays = document.querySelector('.dock-play')
@@ -37,28 +37,29 @@ export function follow() {
     const ms = Math.min(t - last, 50), dt = ms / 1000, to = goal(), soft = 1 - Math.exp(-ms / 62), light = root.dataset.theme === 'light'; let left = 0; last = t
     for (const i in now) { now[i] += (to[i] - now[i]) * soft; left += Math.abs(to[i] - now[i]) }
     el.style.width = `${now.w.toFixed(1)}px`; el.style.height = `${now.h.toFixed(1)}px`; el.style.translate = `${(now.x - now.w / 2).toFixed(1)}px ${(now.y - now.h / 2).toFixed(1)}px`
-    // One bug at a time, only for somebody who is moving the mouse, and never for somebody who lets five go by
-    const free = home && !arena && ignored < 5 && !root.classList.contains('opening') && !root.dataset.mode && t - moved < 5000
-    if (stray) { stray.vy += GRAVITY * dt; stray.x += stray.vx * dt; stray.y += stray.vy * dt; stray.r += stray.spin * dt; if (arena || (stray.vy > 0 && stray.y > innerHeight / UNIT + SIZE)) { stray = null; ignored++; next = 8 + Math.random() * 6 } }
+    // One bug at a time, only for somebody who is moving the mouse, and less often for somebody who lets them go by
+    const free = home && !arena && !root.classList.contains('opening') && !root.dataset.mode && t - moved < 5000
+    if (stray) { stray.vy += GRAVITY * dt; stray.x += stray.vx * dt; stray.y += stray.vy * dt; stray.r += stray.spin * dt; if (arena || (stray.vy > 0 && stray.y > innerHeight / UNIT + SIZE)) { stray = null; next = (++ignored < 4 ? 7 : 18) + Math.random() * 6 } }
     else if (free && (next -= dt) <= 0) toss()
     blade.step(dt, dt, t)
     const busy = blade.busy || stray
     canvas.style.display = busy ? 'block' : 'none'
-    if (busy) { k.setTransform(scale, 0, 0, scale, 0, 0); k.clearRect(0, 0, innerWidth, innerHeight); blade.draw(stray ? [stray] : [], light ? 'rgb(53 88 196 / .28)' : undefined, light ? '#1f56c9' : undefined, .6) }
+    if (busy) { k.setTransform(scale, 0, 0, scale, 0, 0); k.clearRect(0, 0, innerWidth, innerHeight); blade.draw(stray ? [stray] : [], light ? '#1d1d1f' : undefined, .7) }
     if (left > .3 || busy || free) requestAnimationFrame(frame); else running = false          // costs nothing while the mouse rests
   }
   const run = () => { if (!running && seen) { running = true; last = performance.now(); requestAnimationFrame(frame) } }
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return
     mx = e.clientX; my = e.clientY; moved = e.timeStamp; arena = !!e.target.closest?.('.arena canvas'); over = e.target.closest?.('a, button, summary, input, select') ?? null
+    const tabs = !!e.target.closest?.('.dock, .mode, .modes, .oss-filter, .orb')      // glass has no outline, also not from the square
     if (!seen) { seen = true; now.x = mx; now.y = my }
-    el.classList.toggle('seen', !arena); pull(over?.matches('.button, .cue, .switch') ? over : null)
+    el.classList.toggle('seen', !arena && !tabs); pull(over?.matches('.button, .cue, .switch') ? over : null)
     if (arena) blade.lift()
     else for (const m of e.getCoalescedEvents?.() ?? [e]) { const p = { x: m.clientX / UNIT, y: m.clientY / UNIT }, from = blade.move(p.x, p.y, m.timeStamp); if (from && stray && crosses(from, p, stray)) cutStray(from, p) }
     run()
   }, { passive: true })
   addEventListener('scroll', run, { passive: true })
-  addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; if (!arena) blade.chip(mx / UNIT, my / UNIT, 14, root.dataset.theme === 'light' ? ['#08070c', '#3558c4', '#ff8a2b'] : ['#fff', '#cfc4ff', '#86b0ff', '#ff9a45']); run() }, { passive: true })
+  addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; if (!arena) blade.chip(mx / UNIT, my / UNIT, 14, root.dataset.theme === 'light' ? ['#111012', '#111012', '#f58a36'] : ['#fff', '#cfd3da', '#f58a36']); run() }, { passive: true })
   addEventListener('pointerup', () => { down = false; run() }, { passive: true })
   root.addEventListener('pointerleave', () => { el.classList.remove('seen'); blade.lift(); pull(null) })
 }

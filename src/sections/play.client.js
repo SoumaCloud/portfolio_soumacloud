@@ -1,11 +1,11 @@
 // Cut the bugs. The cursor is the blade: a fast stroke cuts a block of ice, and cutting the first one starts the game.
 import { create, crosses, cut, LIVES, rank, SIZE, tick } from '../game.js'
-import { createBlade, GOLD, ICE } from '../blade.js'
+import { createBlade, GOLD, ICE, RED } from '../blade.js'
 
 export function mount(doc) {
   const box = doc.querySelector('.arena')
   if (!box) return
-  const $ = s => box.querySelector(s), canvas = $('canvas'), k = canvas.getContext('2d'), root = doc.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const $ = s => box.querySelector(s), canvas = $('canvas'), k = canvas.getContext('2d'), root = doc.documentElement, still = root.classList.contains('still')
   const lives = [...box.querySelectorAll('.lives i')], scale = Math.min(devicePixelRatio, 2), blade = createBlade(k, still)
   let W = 0, H = 0, g = create(2), state = 'idle', visible = false, last = 0, time = 0, hold = 0, shake = 0, handle = null, best = 0
   try { best = +localStorage.cuts || 0 } catch {}
@@ -21,7 +21,7 @@ export function mount(doc) {
     blade.split(b, dx, dy)
     if (b === handle) return begin(doc.activeElement === $('[data-start]'))
     cut(g, b)
-    if (b.kind === 'prod') { shake = still ? 0 : 1; note('That was prod', b.x, b.y, '#ff8d7c') }
+    if (b.kind === 'prod') { shake = still ? 0 : 1; note('That was prod', b.x, b.y, RED) }
     if (b.kind === 'coffee') note('Slow', b.x, b.y, GOLD)
     if (g.chain > 2 && !still) hold = .09
   }
@@ -44,7 +44,7 @@ export function mount(doc) {
     const dt = hold > 0 ? real * .2 : real
     if (state === 'playing') {
       for (const e of tick(g, dt)) {
-        if (e.kind === 'miss') note('Missed', e.x, .93, '#ff8d7c')
+        if (e.kind === 'miss') note('Missed', e.x, .93, RED)
         if (e.kind === 'chain') note(`${e.n} in a row, +${e.n}`, blade.tip?.x ?? g.wide / 2, Math.max(.2, blade.tip?.y ?? .4), GOLD)
       }
       text('[data-score]', g.score); text('[data-lives]', `${g.lives} of ${LIVES}`); lives.forEach((el, i) => el.classList.toggle('on', i < g.lives))
@@ -55,7 +55,7 @@ export function mount(doc) {
     blade.step(dt, real, now)
     k.setTransform(scale, 0, 0, scale, 0, 0); k.clearRect(0, 0, W, H)
     if (shake > 0) k.translate(Math.sin(time * 90) * shake * 9, Math.cos(time * 71) * shake * 6)
-    if (g.slow > 0 && state === 'playing') { k.fillStyle = `rgb(255 194 61 / ${Math.min(1, g.slow) * .07})`; k.fillRect(0, 0, W, H) }
+    if (g.slow > 0 && state === 'playing') { k.fillStyle = `rgb(245 138 54 / ${Math.min(1, g.slow) * .07})`; k.fillRect(0, 0, W, H) }
     blade.draw(handle ? [handle] : g.items); requestAnimationFrame(step)
   }
 

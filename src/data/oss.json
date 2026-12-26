@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:01:42.358Z",
+ "updated": "2026-12-25T08:48:55.102Z",
  "authored": [
   {
    "repo": "volcano-sh/kthena",
@@ -9,17 +9,8 @@
    "state": "merged",
    "created": "2026-12-21T14:11:25Z",
    "closed": "2026-12-22T01:29:45Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "volcano-sh/kthena",
-   "number": 2505,
-   "title": "docs: fix managed-by label in ModelBooster controller architecture",
-   "url": "https://github.com/volcano-sh/kthena/pull/2505",
-   "state": "closed",
-   "created": "2026-12-21T13:17:23Z",
-   "closed": "2026-12-23T01:19:15Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": []
   },
   {
    "repo": "volcano-sh/kthena",
@@ -29,27 +20,8 @@
    "state": "merged",
    "created": "2026-12-21T11:58:40Z",
    "closed": "2026-12-23T01:19:45Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "volcano-sh/agentcube",
-   "number": 626,
-   "title": "picod: serve index.html downloads without a directory redirect",
-   "url": "https://github.com/volcano-sh/agentcube/pull/626",
-   "state": "closed",
-   "created": "2026-12-21T11:05:04Z",
-   "closed": "2026-12-21T11:07:21Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "volcano-sh/agentcube",
-   "number": 625,
-   "title": "sdk-python: respect the connection timeout for file uploads",
-   "url": "https://github.com/volcano-sh/agentcube/pull/625",
-   "state": "closed",
-   "created": "2026-12-21T11:03:06Z",
-   "closed": "2026-12-21T11:07:19Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": []
   },
   {
    "repo": "nodejs/node",
@@ -59,17 +31,10 @@
    "state": "merged",
    "created": "2026-12-11T11:14:17Z",
    "closed": "2026-12-20T11:39:25Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "nodejs/node",
-   "number": 68176,
-   "title": "test_runner: fix stale mock timer clear after reset",
-   "url": "https://github.com/nodejs/node/pull/68176",
-   "state": "closed",
-   "created": "2026-12-11T10:46:42Z",
-   "closed": "2026-12-11T11:02:38Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "nodejs/node#67593"
+   ]
   },
   {
    "repo": "kubeflow/spark-operator",
@@ -79,7 +44,10 @@
    "state": "merged",
    "created": "2026-12-11T10:41:03Z",
    "closed": "2026-12-19T05:19:10Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "kubeflow/spark-operator#3332"
+   ]
   },
   {
    "repo": "volcano-sh/kthena",
@@ -89,7 +57,10 @@
    "state": "merged",
    "created": "2026-12-02T16:42:22Z",
    "closed": "2026-12-07T02:00:35Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "volcano-sh/kthena#2142"
+   ]
   },
   {
    "repo": "volcano-sh/kthena",
@@ -99,7 +70,10 @@
    "state": "merged",
    "created": "2026-12-02T16:31:34Z",
    "closed": "2026-12-03T12:11:32Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "volcano-sh/kthena#2179"
+   ]
   },
   {
    "repo": "volcano-sh/kthena",
@@ -109,7 +83,10 @@
    "state": "merged",
    "created": "2026-12-02T16:31:31Z",
    "closed": "2026-12-04T01:52:31Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "volcano-sh/kthena#2178"
+   ]
   },
   {
    "repo": "volcano-sh/kthena",
@@ -119,7 +96,10 @@
    "state": "merged",
    "created": "2026-12-02T16:31:27Z",
    "closed": "2026-12-04T02:26:32Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "volcano-sh/kthena#2177"
+   ]
   },
   {
    "repo": "kubeflow/pipelines",
@@ -129,7 +109,10 @@
    "state": "merged",
    "created": "2026-11-29T17:14:31Z",
    "closed": "2026-12-01T05:23:22Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "kubeflow/pipelines#15971"
+   ]
   },
   {
    "repo": "kubeflow/pipelines",
@@ -139,7 +122,10 @@
    "state": "merged",
    "created": "2026-11-29T17:13:05Z",
    "closed": "2026-11-30T23:13:29Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "kubeflow/pipelines#15973"
+   ]
   },
   {
    "repo": "kubeflow/pipelines",
@@ -149,7 +135,10 @@
    "state": "merged",
    "created": "2026-11-29T17:11:21Z",
    "closed": "2026-11-30T22:15:19Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "kubeflow/pipelines#15972"
+   ]
   },
   {
    "repo": "kubeflow/pipelines",
@@ -159,27 +148,10 @@
    "state": "merged",
    "created": "2026-11-25T22:14:05Z",
    "closed": "2026-12-06T16:14:13Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "kubeflow/pipelines",
-   "number": 15978,
-   "title": "feat(sdk): send enable_caching for runs created from an uploaded pipeline. Fixes #15523",
-   "url": "https://github.com/kubeflow/pipelines/pull/15978",
-   "state": "closed",
-   "created": "2026-11-25T19:04:40Z",
-   "closed": "2026-11-25T19:05:02Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "kubeflow/pipelines",
-   "number": 15977,
-   "title": "fix(docs): use list-form NamedTuple in docs and samples. Fixes #15971",
-   "url": "https://github.com/kubeflow/pipelines/pull/15977",
-   "state": "closed",
-   "created": "2026-11-25T19:00:39Z",
-   "closed": "2026-11-25T19:00:57Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "kubeflow/pipelines#15039"
+   ]
   },
   {
    "repo": "kubeflow/spark-operator",
@@ -189,7 +161,8 @@
    "state": "merged",
    "created": "2026-11-25T18:52:25Z",
    "closed": "2026-12-07T23:39:35Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": []
   },
   {
    "repo": "OneBusAway/maglev",
@@ -199,17 +172,10 @@
    "state": "merged",
    "created": "2026-11-19T16:34:57Z",
    "closed": "2026-11-28T14:17:44Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/maglev",
-   "number": 2180,
-   "title": "Always send Access-Control-Allow-Origin on every response",
-   "url": "https://github.com/OneBusAway/maglev/pull/2180",
-   "state": "closed",
-   "created": "2026-11-19T16:34:44Z",
-   "closed": "2026-11-20T07:17:09Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "OneBusAway/maglev#2074"
+   ]
   },
   {
    "repo": "OneBusAway/maglev",
@@ -219,17 +185,10 @@
    "state": "merged",
    "created": "2026-11-19T16:34:31Z",
    "closed": "2026-11-30T21:11:41Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/maglev",
-   "number": 2178,
-   "title": "Use NewEmptyReferences in 429 rate-limit body",
-   "url": "https://github.com/OneBusAway/maglev/pull/2178",
-   "state": "closed",
-   "created": "2026-11-19T16:34:19Z",
-   "closed": "2026-11-20T07:17:12Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "OneBusAway/maglev#2100"
+   ]
   },
   {
    "repo": "OneBusAway/maglev",
@@ -239,17 +198,10 @@
    "state": "merged",
    "created": "2026-11-19T16:34:08Z",
    "closed": "2026-11-30T21:06:04Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "volcano-sh/agentcube",
-   "number": 515,
-   "title": "workloadmanager: emit Kubernetes audit events for GC-triggered sandbox deletions",
-   "url": "https://github.com/volcano-sh/agentcube/pull/515",
-   "state": "closed",
-   "created": "2026-11-15T08:57:28Z",
-   "closed": "2026-12-21T07:25:00Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "OneBusAway/maglev#2172"
+   ]
   },
   {
    "repo": "volcano-sh/kthena",
@@ -259,27 +211,10 @@
    "state": "merged",
    "created": "2026-11-15T08:52:49Z",
    "closed": "2026-11-16T08:33:44Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "volcano-sh/kthena",
-   "number": 2037,
-   "title": "fix(router): invert shouldRebuildLocked condition in fairness queue",
-   "url": "https://github.com/volcano-sh/kthena/pull/2037",
-   "state": "closed",
-   "created": "2026-11-15T08:52:08Z",
-   "closed": "2026-11-16T21:30:32Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/watchdog",
-   "number": 304,
-   "title": "feat: investigation API server vehicle-position endpoints (rebased onto main)",
-   "url": "https://github.com/OneBusAway/watchdog/pull/304",
-   "state": "closed",
-   "created": "2026-11-14T21:23:37Z",
-   "closed": "2026-11-14T22:20:22Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "volcano-sh/kthena#2023"
+   ]
   },
   {
    "repo": "kubeflow/pipelines",
@@ -289,17 +224,10 @@
    "state": "merged",
    "created": "2026-11-13T13:44:48Z",
    "closed": "2026-11-19T03:48:30Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/watchdog",
-   "number": 295,
-   "title": "feat(investigation): add GET /v1/static-gtfs-sources/:id (E36)",
-   "url": "https://github.com/OneBusAway/watchdog/pull/295",
-   "state": "closed",
-   "created": "2026-11-12T13:22:39Z",
-   "closed": "2026-11-22T20:02:22Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "kubeflow/pipelines#15523"
+   ]
   },
   {
    "repo": "OneBusAway/maglev",
@@ -309,57 +237,10 @@
    "state": "merged",
    "created": "2026-11-12T13:20:25Z",
    "closed": "2026-11-13T21:44:18Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/maglev",
-   "number": 2066,
-   "title": "Guard AgencyReferenceFromDatabase against nil input",
-   "url": "https://github.com/OneBusAway/maglev/pull/2066",
-   "state": "closed",
-   "created": "2026-11-12T13:20:19Z",
-   "closed": "2026-11-13T05:39:01Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/watchdog",
-   "number": 294,
-   "title": "feat: add GET /v1/vehicle-anomaly-rule-versions/:id (E33)",
-   "url": "https://github.com/OneBusAway/watchdog/pull/294",
-   "state": "closed",
-   "created": "2026-11-12T13:19:43Z",
-   "closed": "2026-11-22T20:02:39Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/maglev",
-   "number": 2059,
-   "title": "Introduce DBStatsProvider interface; use sqlc UpdateStopDirection in precomputer",
-   "url": "https://github.com/OneBusAway/maglev/pull/2059",
-   "state": "closed",
-   "created": "2026-11-12T06:51:09Z",
-   "closed": "2026-11-13T05:43:01Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "volcano-sh/agentcube",
-   "number": 512,
-   "title": "workloadmanager: add per-owner sandbox creation rate limiter",
-   "url": "https://github.com/volcano-sh/agentcube/pull/512",
-   "state": "closed",
-   "created": "2026-11-11T21:23:36Z",
-   "closed": "2026-12-21T07:24:58Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/maglev",
-   "number": 2056,
-   "title": "Introduce DBStatsProvider interface; use sqlc UpdateStopDirection in precomputer",
-   "url": "https://github.com/OneBusAway/maglev/pull/2056",
-   "state": "closed",
-   "created": "2026-11-11T21:18:45Z",
-   "closed": "2026-11-12T06:51:18Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "OneBusAway/maglev#1963"
+   ]
   },
   {
    "repo": "OneBusAway/maglev",
@@ -369,7 +250,10 @@
    "state": "merged",
    "created": "2026-11-11T21:18:22Z",
    "closed": "2026-12-08T05:39:40Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "OneBusAway/maglev#2047"
+   ]
   },
   {
    "repo": "OneBusAway/maglev",
@@ -379,127 +263,10 @@
    "state": "merged",
    "created": "2026-11-11T21:17:41Z",
    "closed": "2026-12-08T05:14:26Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/maglev",
-   "number": 2053,
-   "title": "Fix flaky TestQueryLatencyUnderConcurrentLoad",
-   "url": "https://github.com/OneBusAway/maglev/pull/2053",
-   "state": "closed",
-   "created": "2026-11-11T21:15:45Z",
-   "closed": "2026-11-13T05:37:29Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/maglev",
-   "number": 2040,
-   "title": "Return 404 when vehicle agency does not match the requested agency",
-   "url": "https://github.com/OneBusAway/maglev/pull/2040",
-   "state": "closed",
-   "created": "2026-11-11T10:31:56Z",
-   "closed": "2026-11-15T07:21:25Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/maglev",
-   "number": 2038,
-   "title": "Use INSERT ... ON CONFLICT DO UPDATE for CreateStop",
-   "url": "https://github.com/OneBusAway/maglev/pull/2038",
-   "state": "closed",
-   "created": "2026-11-11T10:31:27Z",
-   "closed": "2026-11-15T07:21:44Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/maglev",
-   "number": 2037,
-   "title": "Only advance trip-feed success clock when header timestamp moves",
-   "url": "https://github.com/OneBusAway/maglev/pull/2037",
-   "state": "closed",
-   "created": "2026-11-11T10:31:12Z",
-   "closed": "2026-11-15T07:21:41Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/maglev",
-   "number": 2036,
-   "title": "Use route agency for ServiceID, ShapeID, BlockID in referenced trips",
-   "url": "https://github.com/OneBusAway/maglev/pull/2036",
-   "state": "closed",
-   "created": "2026-11-11T10:31:00Z",
-   "closed": "2026-11-15T07:21:37Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/watchdog",
-   "number": 293,
-   "title": "feat: add GET /v1/gtfs-static-versions/:id (E35)",
-   "url": "https://github.com/OneBusAway/watchdog/pull/293",
-   "state": "closed",
-   "created": "2026-11-11T05:59:34Z",
-   "closed": "2026-11-22T20:02:52Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/watchdog",
-   "number": 292,
-   "title": "feat: add GET /v1/vehicle-position-evidence/:evidence_id (E27)",
-   "url": "https://github.com/OneBusAway/watchdog/pull/292",
-   "state": "closed",
-   "created": "2026-11-11T05:56:26Z",
-   "closed": "2026-11-22T20:03:05Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/watchdog",
-   "number": 291,
-   "title": "feat(investigation): add GET /v1/investigation (E01) API root endpoint",
-   "url": "https://github.com/OneBusAway/watchdog/pull/291",
-   "state": "closed",
-   "created": "2026-11-11T05:36:50Z",
-   "closed": "2026-11-11T12:06:57Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/watchdog",
-   "number": 286,
-   "title": "feat(investigation): add GET /v1/vehicle-position-responses/:id endpoint (E28)",
-   "url": "https://github.com/OneBusAway/watchdog/pull/286",
-   "state": "closed",
-   "created": "2026-11-10T05:50:19Z",
-   "closed": "2026-11-22T20:03:18Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/watchdog",
-   "number": 285,
-   "title": "feat(investigation): add GET /v1/bounding-box-versions/:id endpoint (E29)",
-   "url": "https://github.com/OneBusAway/watchdog/pull/285",
-   "state": "closed",
-   "created": "2026-11-10T05:50:15Z",
-   "closed": "2026-11-22T20:03:46Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/watchdog",
-   "number": 284,
-   "title": "feat(investigation): add GET /v1/vehicle-position-endpoints/:endpoint_id (E07)",
-   "url": "https://github.com/OneBusAway/watchdog/pull/284",
-   "state": "closed",
-   "created": "2026-11-10T05:50:09Z",
-   "closed": "2026-11-22T20:04:02Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/watchdog",
-   "number": 283,
-   "title": "feat(investigation): add GET /v1/vehicle-anomaly-types endpoints (E30, E31)",
-   "url": "https://github.com/OneBusAway/watchdog/pull/283",
-   "state": "closed",
-   "created": "2026-11-10T05:50:05Z",
-   "closed": "2026-11-22T20:04:12Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "OneBusAway/maglev#2025"
+   ]
   },
   {
    "repo": "OneBusAway/watchdog",
@@ -509,37 +276,10 @@
    "state": "merged",
    "created": "2026-11-10T05:50:01Z",
    "closed": "2026-11-10T15:26:49Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "datachain-ai/datachain",
-   "number": 2193,
-   "title": "ci: fix heavy multimodal example checks",
-   "url": "https://github.com/datachain-ai/datachain/pull/2193",
-   "state": "closed",
-   "created": "2026-11-07T17:16:09Z",
-   "closed": "2026-11-10T04:32:53Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "datachain-ai/datachain",
-   "number": 2192,
-   "title": "fix(prefetch): correct reference counts for ineligible files",
-   "url": "https://github.com/datachain-ai/datachain/pull/2192",
-   "state": "closed",
-   "created": "2026-11-07T17:15:54Z",
-   "closed": "2026-12-07T22:48:43Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "datachain-ai/datachain",
-   "number": 2191,
-   "title": "fix(prefetch): retain shared files until all consumers finish",
-   "url": "https://github.com/datachain-ai/datachain/pull/2191",
-   "state": "closed",
-   "created": "2026-11-07T17:15:36Z",
-   "closed": "2026-12-07T22:48:37Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "OneBusAway/watchdog#266"
+   ]
   },
   {
    "repo": "kubeflow/pipelines",
@@ -549,7 +289,10 @@
    "state": "merged",
    "created": "2026-11-06T10:39:04Z",
    "closed": "2026-11-13T00:23:08Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "kubeflow/pipelines#15390"
+   ]
   },
   {
    "repo": "kubeflow/notebooks",
@@ -559,27 +302,10 @@
    "state": "merged",
    "created": "2026-11-06T10:15:36Z",
    "closed": "2026-12-14T22:16:14Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "volcano-sh/agentcube",
-   "number": 506,
-   "title": "test(workloadmanager): cover store delete failure in handleDeleteSandbox",
-   "url": "https://github.com/volcano-sh/agentcube/pull/506",
-   "state": "closed",
-   "created": "2026-11-05T09:25:07Z",
-   "closed": "2026-12-21T07:25:27Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "volcano-sh/agentcube",
-   "number": 505,
-   "title": "fix(picod): propagate HTTP request context to subprocess in ExecuteHandler",
-   "url": "https://github.com/volcano-sh/agentcube/pull/505",
-   "state": "closed",
-   "created": "2026-11-05T09:24:42Z",
-   "closed": "2026-12-21T11:00:43Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "kubeflow/notebooks#1576"
+   ]
   },
   {
    "repo": "volcano-sh/kthena",
@@ -589,67 +315,10 @@
    "state": "merged",
    "created": "2026-11-05T09:24:13Z",
    "closed": "2026-12-17T06:10:40Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "kubeflow/pipelines",
-   "number": 15415,
-   "title": "feat(sdk): expose task execution lifecycle events in LocalRunner",
-   "url": "https://github.com/kubeflow/pipelines/pull/15415",
-   "state": "closed",
-   "created": "2026-11-05T09:03:15Z",
-   "closed": "2026-11-05T09:03:32Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "kubeflow/pipelines",
-   "number": 15414,
-   "title": "test(backend): add ArchiveExperiment partial-failure coverage",
-   "url": "https://github.com/kubeflow/pipelines/pull/15414",
-   "state": "closed",
-   "created": "2026-11-05T08:49:35Z",
-   "closed": "2026-11-05T08:49:57Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "kubeflow/semantic-operator",
-   "number": 46,
-   "title": "fix(controllers): preserve in-memory status conditions across r.Update() in reconcileViews",
-   "url": "https://github.com/kubeflow/semantic-operator/pull/46",
-   "state": "closed",
-   "created": "2026-11-05T08:48:51Z",
-   "closed": "2026-11-05T09:17:31Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "kubeflow/pipelines",
-   "number": 15413,
-   "title": "test(apiserver): add partial-failure tests for ArchiveExperiment DB errors",
-   "url": "https://github.com/kubeflow/pipelines/pull/15413",
-   "state": "closed",
-   "created": "2026-11-05T08:40:07Z",
-   "closed": "2026-11-05T08:40:22Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "kubeflow/pipelines",
-   "number": 15412,
-   "title": "feat(local): add progress_callback to LocalRunner for pipeline lifecycle events",
-   "url": "https://github.com/kubeflow/pipelines/pull/15412",
-   "state": "closed",
-   "created": "2026-11-05T08:39:52Z",
-   "closed": "2026-11-05T08:40:08Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "kubeflow/dashboard",
-   "number": 503,
-   "title": "fix(profile-controller): use Status().Update() in appendErrorConditionAndReturn",
-   "url": "https://github.com/kubeflow/dashboard/pull/503",
-   "state": "closed",
-   "created": "2026-11-05T08:39:13Z",
-   "closed": "2026-11-05T09:02:45Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "volcano-sh/kthena#1948"
+   ]
   },
   {
    "repo": "kubeflow/semantic-operator",
@@ -659,17 +328,10 @@
    "state": "merged",
    "created": "2026-11-05T08:38:59Z",
    "closed": "2026-11-24T18:41:23Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "volcano-sh/volcano",
-   "number": 6203,
-   "title": "fix(hypernode): preserve UFM nodes on empty discovery",
-   "url": "https://github.com/volcano-sh/volcano/pull/6203",
-   "state": "closed",
-   "created": "2026-10-29T19:11:29Z",
-   "closed": "2026-11-10T08:48:19Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "kubeflow/semantic-operator#43"
+   ]
   },
   {
    "repo": "kubeflow/notebooks",
@@ -679,27 +341,8 @@
    "state": "merged",
    "created": "2026-10-28T22:40:14Z",
    "closed": "2026-11-09T19:47:00Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "kubeflow/notebooks",
-   "number": 1567,
-   "title": "fix: support filtering workspaces by resource name",
-   "url": "https://github.com/kubeflow/notebooks/pull/1567",
-   "state": "closed",
-   "created": "2026-10-28T22:13:04Z",
-   "closed": "2026-10-28T22:14:35Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "kubeflow/sdk",
-   "number": 907,
-   "title": "fix(trainer): unpack func_args as kwargs in LocalProcessBackend",
-   "url": "https://github.com/kubeflow/sdk/pull/907",
-   "state": "closed",
-   "created": "2026-10-26T19:52:53Z",
-   "closed": "2026-12-13T22:35:40Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": []
   },
   {
    "repo": "volcano-sh/kthena",
@@ -709,7 +352,8 @@
    "state": "merged",
    "created": "2026-10-24T13:08:20Z",
    "closed": "2026-10-26T03:28:57Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": []
   },
   {
    "repo": "kubeflow/notebooks",
@@ -719,7 +363,10 @@
    "state": "merged",
    "created": "2026-10-18T07:51:29Z",
    "closed": "2026-11-02T14:27:20Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "kubeflow/notebooks#1472"
+   ]
   },
   {
    "repo": "OneBusAway/watchdog",
@@ -729,17 +376,10 @@
    "state": "merged",
    "created": "2026-10-15T19:13:36Z",
    "closed": "2026-11-09T06:16:39Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "OneBusAway/watchdog",
-   "number": 187,
-   "title": "feat(metrics): break down unattributed vehicles by reason",
-   "url": "https://github.com/OneBusAway/watchdog/pull/187",
-   "state": "closed",
-   "created": "2026-10-15T17:26:59Z",
-   "closed": "2026-10-15T19:13:51Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "OneBusAway/watchdog#158"
+   ]
   },
   {
    "repo": "kubeflow/notebooks",
@@ -749,30 +389,59 @@
    "state": "merged",
    "created": "2026-09-28T22:05:14Z",
    "closed": "2026-10-15T13:29:26Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "argoproj/argo-cd",
-   "number": 29257,
-   "title": "fix(ui): improve pod log highlight button",
-   "url": "https://github.com/argoproj/argo-cd/pull/29257",
-   "state": "closed",
-   "created": "2026-08-19T06:16:29Z",
-   "closed": "2026-09-07T12:37:08Z",
-   "author": "SoumaCloud"
-  },
-  {
-   "repo": "kubevirt/kubevirt",
-   "number": 18594,
-   "title": "tests: rename sig-operator CI lane to sig-control-plane",
-   "url": "https://github.com/kubevirt/kubevirt/pull/18594",
-   "state": "closed",
-   "created": "2026-07-26T11:48:30Z",
-   "closed": "2026-11-13T12:08:58Z",
-   "author": "SoumaCloud"
+   "author": "SoumaCloud",
+   "issues": [
+    "kubeflow/notebooks#1413"
+   ]
   }
  ],
  "reviewed": [
+  {
+   "repo": "volcano-sh/kthena",
+   "number": 2568,
+   "title": "docs: how to diagnose webhook CA bundle startup failures in Helm auto…",
+   "url": "https://github.com/volcano-sh/kthena/pull/2568",
+   "state": "open",
+   "created": "2026-12-24T16:32:53Z",
+   "closed": null,
+   "author": "verma-garv",
+   "issues": []
+  },
+  {
+   "repo": "volcano-sh/kthena",
+   "number": 2566,
+   "title": "docs: address releases page review feedback and sync v1.1.0 docs",
+   "url": "https://github.com/volcano-sh/kthena/pull/2566",
+   "state": "open",
+   "created": "2026-12-24T15:49:57Z",
+   "closed": null,
+   "author": "parth-9292",
+   "issues": []
+  },
+  {
+   "repo": "volcano-sh/kthena",
+   "number": 2565,
+   "title": "cli: print resource ages like kubectl",
+   "url": "https://github.com/volcano-sh/kthena/pull/2565",
+   "state": "open",
+   "created": "2026-12-24T14:44:45Z",
+   "closed": null,
+   "author": "antcybersec",
+   "issues": []
+  },
+  {
+   "repo": "volcano-sh/kthena",
+   "number": 2561,
+   "title": "router: isolate Session Boost capacity by ModelServer",
+   "url": "https://github.com/volcano-sh/kthena/pull/2561",
+   "state": "open",
+   "created": "2026-12-24T08:27:07Z",
+   "closed": null,
+   "author": "xieliii",
+   "issues": [
+    "volcano-sh/kthena#2512"
+   ]
+  },
   {
    "repo": "kubeflow/notebooks",
    "number": 1734,
@@ -781,7 +450,8 @@
    "state": "open",
    "created": "2026-12-24T06:37:17Z",
    "closed": null,
-   "author": "sricursion"
+   "author": "sricursion",
+   "issues": []
   },
   {
    "repo": "volcano-sh/kthena",
@@ -791,7 +461,8 @@
    "state": "merged",
    "created": "2026-12-23T18:55:32Z",
    "closed": "2026-12-24T08:17:46Z",
-   "author": "parth-9292"
+   "author": "parth-9292",
+   "issues": []
   },
   {
    "repo": "volcano-sh/kthena",
@@ -801,7 +472,10 @@
    "state": "open",
    "created": "2026-12-23T09:32:22Z",
    "closed": null,
-   "author": "Lagmator22"
+   "author": "Lagmator22",
+   "issues": [
+    "volcano-sh/kthena#2546"
+   ]
   },
   {
    "repo": "volcano-sh/kthena",
@@ -811,7 +485,10 @@
    "state": "merged",
    "created": "2026-12-23T03:44:48Z",
    "closed": "2026-12-24T07:51:46Z",
-   "author": "Tau721"
+   "author": "Tau721",
+   "issues": [
+    "volcano-sh/kthena#2537"
+   ]
   },
   {
    "repo": "volcano-sh/kthena",
@@ -821,7 +498,10 @@
    "state": "open",
    "created": "2026-12-19T08:17:55Z",
    "closed": null,
-   "author": "verma-garv"
+   "author": "verma-garv",
+   "issues": [
+    "volcano-sh/kthena#2482"
+   ]
   },
   {
    "repo": "volcano-sh/kthena",
@@ -831,7 +511,8 @@
    "state": "open",
    "created": "2026-12-19T07:40:43Z",
    "closed": null,
-   "author": "verma-garv"
+   "author": "verma-garv",
+   "issues": []
   },
   {
    "repo": "volcano-sh/kthena",
@@ -841,7 +522,8 @@
    "state": "open",
    "created": "2026-12-18T18:03:09Z",
    "closed": null,
-   "author": "verma-garv"
+   "author": "verma-garv",
+   "issues": []
   },
   {
    "repo": "volcano-sh/kthena",
@@ -851,7 +533,10 @@
    "state": "open",
    "created": "2026-12-18T17:14:36Z",
    "closed": null,
-   "author": "neo0007777"
+   "author": "neo0007777",
+   "issues": [
+    "volcano-sh/kthena#2475"
+   ]
   },
   {
    "repo": "volcano-sh/kthena",
@@ -861,7 +546,10 @@
    "state": "open",
    "created": "2026-12-17T11:42:24Z",
    "closed": null,
-   "author": "verma-garv"
+   "author": "verma-garv",
+   "issues": [
+    "volcano-sh/kthena#2464"
+   ]
   },
   {
    "repo": "volcano-sh/kthena",
@@ -871,7 +559,8 @@
    "state": "open",
    "created": "2026-12-17T10:05:47Z",
    "closed": null,
-   "author": "verma-garv"
+   "author": "verma-garv",
+   "issues": []
   },
   {
    "repo": "volcano-sh/kthena",
@@ -881,7 +570,8 @@
    "state": "open",
    "created": "2026-12-15T14:42:37Z",
    "closed": null,
-   "author": "verma-garv"
+   "author": "verma-garv",
+   "issues": []
   },
   {
    "repo": "volcano-sh/kthena",
@@ -891,7 +581,10 @@
    "state": "open",
    "created": "2026-12-12T19:38:40Z",
    "closed": null,
-   "author": "shubhamkumar9199"
+   "author": "shubhamkumar9199",
+   "issues": [
+    "volcano-sh/kthena#2371"
+   ]
   },
   {
    "repo": "volcano-sh/kthena",
@@ -901,7 +594,8 @@
    "state": "open",
    "created": "2026-12-11T18:41:17Z",
    "closed": null,
-   "author": "vmanvs"
+   "author": "vmanvs",
+   "issues": []
   },
   {
    "repo": "volcano-sh/kthena",
@@ -911,7 +605,10 @@
    "state": "open",
    "created": "2026-12-09T16:12:47Z",
    "closed": null,
-   "author": "MuditGarg007"
+   "author": "MuditGarg007",
+   "issues": [
+    "volcano-sh/kthena#1614"
+   ]
   },
   {
    "repo": "kubeflow/notebooks",
@@ -921,7 +618,8 @@
    "state": "open",
    "created": "2026-12-06T19:02:44Z",
    "closed": null,
-   "author": "Pradeepbeleri"
+   "author": "Pradeepbeleri",
+   "issues": []
   },
   {
    "repo": "volcano-sh/volcano",
@@ -931,7 +629,10 @@
    "state": "open",
    "created": "2026-12-05T01:53:15Z",
    "closed": null,
-   "author": "antcybersec"
+   "author": "antcybersec",
+   "issues": [
+    "volcano-sh/volcano#6465"
+   ]
   },
   {
    "repo": "volcano-sh/volcano",
@@ -941,7 +642,10 @@
    "state": "open",
    "created": "2026-12-04T14:46:31Z",
    "closed": null,
-   "author": "RestitutorX"
+   "author": "RestitutorX",
+   "issues": [
+    "volcano-sh/volcano#6462"
+   ]
   },
   {
    "repo": "volcano-sh/volcano",
@@ -951,7 +655,10 @@
    "state": "open",
    "created": "2026-11-29T13:39:48Z",
    "closed": null,
-   "author": "Aryan-Jangra07"
+   "author": "Aryan-Jangra07",
+   "issues": [
+    "volcano-sh/volcano#6429"
+   ]
   },
   {
    "repo": "kubeflow/notebooks",
@@ -961,7 +668,8 @@
    "state": "closed",
    "created": "2026-10-02T04:23:19Z",
    "closed": "2026-10-02T11:26:14Z",
-   "author": "Pradeepbeleri"
+   "author": "Pradeepbeleri",
+   "issues": []
   },
   {
    "repo": "kubeflow/community",
@@ -971,7 +679,8 @@
    "state": "merged",
    "created": "2026-08-17T22:54:10Z",
    "closed": "2026-10-09T16:26:17Z",
-   "author": "chasecadet"
+   "author": "chasecadet",
+   "issues": []
   }
  ]
 }

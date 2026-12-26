@@ -1,8 +1,8 @@
-// What a cut looks like: a streak of light, blocks of ice that split along the stroke, and chips. Used by the game and by the cursor.
+// What a cut looks like: a streak of light, blocks of ice that split along the stroke, and chips. Used by the game.
 // Lengths are in units, so the same throw looks the same on a phone; `unit` says how many pixels one is.
 import { SIZE } from './game.js'
 
-export const ICE = ['#cfc4ff', '#86b0ff', '#ff9a45', '#bfe3ff'], RED = '#ff4a33', GOLD = '#ffc23d'
+export const ICE = ['#cfd3da'], RED = '#e5504a', GOLD = '#f58a36'
 const TAIL = 130, SQUARE = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]], FONT = '"Mona Sans Variable", system-ui, sans-serif'
 
 // A block is painted once, then only moved: frosted glass with cracks, and its name on it
@@ -11,7 +11,7 @@ function paint(label, colour, px) {
   const rnd = i => { const v = Math.sin(seed + i * 78.233) * 43758.5453; return v - Math.floor(v) }
   c.width = c.height = px
   const body = k.createLinearGradient(0, 0, px, px)
-  for (const [at, col] of prod ? [[0, '#2a0f0c'], [.5, '#0b0607'], [1, '#1c0a08']] : [[0, '#fff'], [.3, colour], [1, `color-mix(in oklab, ${colour} 72%, #0a0a2a)`]]) body.addColorStop(at, col)
+  for (const [at, col] of prod ? [[0, '#1a1a1b'], [.5, '#060606'], [1, '#121213']] : [[0, '#f6f7f9'], [.3, colour], [1, `color-mix(in oklab, ${colour} 74%, #000)`]]) body.addColorStop(at, col)
   k.fillStyle = body; k.fillRect(0, 0, px, px)
   const hub = [px * (.25 + .5 * rnd(1)), px * (.2 + .5 * rnd(2))], ray = a => k.lineTo(hub[0] + Math.cos(a) * px * 1.5, hub[1] + Math.sin(a) * px * 1.5)
   for (let i = 0; i < 9; i++) {
@@ -21,7 +21,7 @@ function paint(label, colour, px) {
   }
   const w = px * (prod ? .045 : .03); k.lineWidth = w; k.strokeStyle = prod ? RED : 'rgb(255 255 255 / .85)'; k.strokeRect(w / 2, w / 2, px - w, px - w)
   k.font = `800 100px ${FONT}`; k.font = `800 ${Math.min(px * .32, px * 76 / k.measureText(label).width)}px ${FONT}`; k.textAlign = 'center'; k.textBaseline = 'middle'
-  k.fillStyle = prod ? '#ff8d7c' : '#08070c'; k.fillText(label, px / 2, px * .52)
+  k.fillStyle = prod ? RED : '#08070c'; k.fillText(label, px / 2, px * .52)
   return c
 }
 
@@ -65,15 +65,16 @@ export function createBlade(k, still) {
       const fall = list => list.filter(b => { b.vy += 1.5 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.spin * dt; return b.y < k.canvas.height / scale / unit + .3 })
       halves = fall(halves); chips = fall(chips).filter(c => (c.life -= dt * 1.5) > 0); notes = notes.filter(n => (n.life -= real * 1.1) > 0); stroke = stroke.filter(p => now - p.t < TAIL)
     },
-    draw(blocks, glow = 'rgb(207 196 255 / .38)', core = '#fff', width = 1) {
+    draw(blocks, core = '#fff', width = 1) {
       for (const h of halves) at(h, size => {
         k.beginPath(); h.poly.forEach(([x, y]) => k.lineTo(x * size, y * size)); k.closePath()
         k.save(); k.clip(); k.drawImage(h.sprite, -size / 2, -size / 2, size, size); k.restore(); k.strokeStyle = 'rgb(255 255 255 / .8)'; k.lineWidth = 1.2; k.stroke()
       })
       for (const b of blocks) at(b, size => k.drawImage(sprite(b), -size / 2, -size / 2, size, size))
       for (const c of chips) at(c, () => { const s = c.size * unit; k.globalAlpha = Math.min(1, c.life * 1.6); k.fillStyle = c.colour; k.beginPath(); k.moveTo(-s, s * .6); k.lineTo(s * .9, s * .3); k.lineTo(0, -s); k.fill() })
-      // The streak tapers from the tip to the tail
-      if (stroke.length > 1) for (const [wide, tint] of [[.02 * width, glow], [.009 * width, core]]) {
+      // The streak tapers from the tip to the tail and fades on the way
+      const [tail] = stroke, glow = tail && k.createLinearGradient(tail.x * unit, tail.y * unit, tip.x * unit, tip.y * unit); glow?.addColorStop(0, '#f58a3600'); glow?.addColorStop(1, '#f58a36')
+      if (stroke.length > 1) for (const [wide, tint] of [[.02 * width, glow], [.007 * width, core]]) {
         const left = [], right = []
         stroke.forEach((p, i) => { const q = stroke[Math.min(i + 1, stroke.length - 1)], o = stroke[Math.max(i - 1, 0)], n = Math.hypot(q.x - o.x, q.y - o.y) || 1, w = wide * i / stroke.length, nx = (q.y - o.y) / n * w, ny = (q.x - o.x) / n * w; left.push([p.x - nx, p.y + ny]); right.unshift([p.x + nx, p.y - ny]) })
         k.beginPath(); for (const [x, y] of [...left, ...right]) k.lineTo(x * unit, y * unit); k.fillStyle = tint; k.fill()

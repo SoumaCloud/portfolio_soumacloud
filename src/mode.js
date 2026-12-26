@@ -28,6 +28,6 @@ export function setupMode(box, view) {
   agent.addEventListener('click', () => show(true))
   copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied' } catch { getSelection().selectAllChildren(pre); copy.textContent = 'Selected, press copy' }
-    setTimeout(() => { copy.textContent = 'Copy it all' }, 2000)
+    setTimeout(() => { copy.textContent = 'Copy' }, 2000)
   })
 }

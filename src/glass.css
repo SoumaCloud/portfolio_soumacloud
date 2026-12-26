@@ -1,27 +1,53 @@
-/* Square liquid glass: what is behind is blurred and brightened, light collects on the edges and in two corners,
-   and in Chromium the rim of the small panes really bends the picture (#lens). */
+/* Square glass, black and lit from above: white light falls into the pane from the middle of its top edge and a little
+   spreads around it. In Chromium the rim of the small panes really bends the picture (#lens). */
 .glass {
-  --tint: rgb(var(--pane) / .34);
+  --tint: rgb(var(--pane) / .5); --beam: .11;
   position: relative; isolation: isolate; border-radius: 0;
-  background: linear-gradient(135deg, rgb(255 255 255 / .17), rgb(255 255 255 / .02) 38%, transparent 62%, rgb(255 255 255 / .09)), var(--tint);
-  -webkit-backdrop-filter: blur(14px) saturate(1.8) brightness(1.12);
-  backdrop-filter: blur(14px) saturate(1.8) brightness(1.12);
-  box-shadow: 0 22px 44px -22px rgb(0 0 0 / .7), inset 0 1px 1px rgb(255 255 255 / .34), inset 0 -1px 1px rgb(255 255 255 / .12), inset 0 18px 26px -22px rgb(255 255 255 / .55), inset 0 -18px 28px -22px rgb(var(--lav) / .5);
+  background: radial-gradient(85% 60% at 50% 0, rgb(255 255 255 / var(--beam)), rgb(255 255 255 / calc(var(--beam) * .36)) 50%, rgb(255 255 255 / .012)), var(--tint);
+  -webkit-backdrop-filter: blur(16px) brightness(1.1);
+  backdrop-filter: blur(16px) brightness(1.1);
+  box-shadow: 0 30px 60px -28px #000, 0 0 70px -14px rgb(255 255 255 / .11);
 }
 .glass::after {
   content: ''; position: absolute; inset: 0; padding: 1px; pointer-events: none;
-  background: linear-gradient(135deg, var(--edge), rgb(255 255 255 / .34) 12%, rgb(var(--lav) / .16) 46%, rgb(var(--lav) / .16) 60%, rgb(255 176 96 / .75) 92%, #ffd9ad);
+  background: linear-gradient(rgb(255 255 255 / .42), rgb(255 255 255 / .13));      /* the edge catches the light from above */
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-[data-theme=light] .glass:not(.demo, .demo *, .band, .tile > a, .show) { --tint: rgb(255 255 255 / .38) }
-[data-theme=light] .glass:not(.demo, .demo *, .button-main) { background: linear-gradient(135deg, rgb(255 255 255 / .75), transparent 34%, transparent 66%, rgb(255 255 255 / .4)), var(--tint); box-shadow: 0 20px 40px -24px rgb(30 24 70 / .45), inset 0 1px 1px #fff, inset 0 18px 26px -20px #fff, inset 0 -18px 28px -22px rgb(var(--lav) / .45) }
-[data-theme=light] .glass::after { background: linear-gradient(135deg, #fff, rgb(var(--lav) / .3) 14%, rgb(var(--lav) / .2) 60%, rgb(255 138 43 / .8) 94%) }
-.lens .orb-glass { backdrop-filter: url(#lens-orb) blur(1.5px) saturate(1.7) brightness(1.15) }
-.lens:not(.tight) .dock { backdrop-filter: blur(5px) url(#lens-dock) saturate(1.8) brightness(1.1) }
+/* The large panes lie on black and scroll all the time. Frosting them costs a lot and shows nothing, so they are only denser: nearly black. */
+.glass:is(.band, .screen, .art, .show, .demo, .tile > a) { --tint: rgb(var(--pane) / .94); --beam: .055; -webkit-backdrop-filter: none; backdrop-filter: none }
+[data-theme=light] .glass:not(.demo, .demo *, .arena *, .band, .tile > a, .show) { --tint: rgb(255 251 244 / .38) }
+[data-theme=light] .glass:not(.demo, .demo *, .arena *, .button-main) { background: radial-gradient(85% 60% at 50% 0, rgb(250 244 234 / .7), rgb(250 244 234 / .25) 50%, transparent), var(--tint); box-shadow: 0 24px 48px -26px rgb(0 0 0 / .5), 0 0 50px -8px rgb(255 251 244 / .9) }
+[data-theme=light] .glass:not(.demo, .demo *, .arena *)::after { background: radial-gradient(60% 100% at 50% 0, #fff, rgb(0 0 0 / .14)) }
+/* What you press has no outline, only the light on its top edge */
+:is(.dock, .mode, .button:not(.button-main)).glass, .oss-filter label {
+  background:
+    linear-gradient(90deg, transparent, rgb(255 255 255 / .7) 50%, transparent) 0 0 / 100% 1px no-repeat,
+    radial-gradient(62% 135% at 50% 0, rgb(255 255 255 / .17), transparent),
+    rgb(6 6 7 / var(--thick, .58));
+  box-shadow: 0 20px 36px -16px #000, 0 -4px 34px -14px rgb(255 255 255 / .28);
+}
+[data-theme=light] :is(.dock, .mode, .button:not(.button-main)).glass:not(.demo *, .arena *), [data-theme=light] .oss-filter label {
+  --bright: 1;
+  background: radial-gradient(75% 130% at 50% 0, rgb(255 251 244 / .85), rgb(255 251 244 / .2) 80%), rgb(255 251 244 / var(--thick, .26));
+  box-shadow: 0 18px 32px -16px rgb(0 0 0 / .5), 0 0 30px -4px rgb(255 251 244 / .9);
+}
+:is(.dock, .mode, .button).glass::after { display: none }
+/* Once the page passes under the bars, their glass is denser */
+.tight :is(.dock, .mode) { --thick: .68 }
+[data-theme=light].tight :is(.dock, .mode) { --thick: .76 }
+.lens .mode { backdrop-filter: blur(4px) url(#lens-mode) brightness(var(--bright, 1.1)) }
+.lens:not(.tight) .dock { backdrop-filter: blur(4px) url(#lens-dock) brightness(var(--bright, 1.1)) }
 @media (prefers-reduced-transparency: reduce) { .glass { background: var(--dusk) !important; backdrop-filter: none !important } }
 
-.button { display: inline-block; padding: .82rem 1.4rem; font: 620 var(--small)/1.35 var(--font); text-decoration: none; transition: translate .35s var(--ease), background .25s }
-.button:hover { translate: 0 -2px; background: rgb(var(--lav) / .26) }
-.button-main, .glass.button-main { background: linear-gradient(135deg, rgb(255 255 255 / .55), transparent 42%, transparent 70%, rgb(255 255 255 / .25)), var(--c); color: var(--ink); box-shadow: inset 0 1px 1px rgb(255 255 255 / .75), inset 0 -10px 16px -12px rgb(255 255 255 / .7), 0 14px 30px -16px var(--c) }
-.button-main:hover { background: linear-gradient(135deg, rgb(255 255 255 / .7), rgb(255 255 255 / .16) 42%, rgb(255 255 255 / .1) 70%, rgb(255 255 255 / .4)), var(--c) }
+.button { display: inline-block; padding: .82rem 1.4rem; font: 620 var(--small)/1.35 var(--font); text-decoration: none; transition: translate .35s var(--ease), background .25s, color .25s }
+.button:hover { translate: 0 -2px }
+.button.glass:not(.button-main):hover { background: var(--moon); color: var(--night) }
+.button-main, .glass.button-main { background: var(--c); color: var(--ink); box-shadow: 0 14px 36px -18px var(--c) }
+.button-main:hover { background: color-mix(in oklab, var(--c), #fff 22%) }
 .button:active { translate: 0 1px }
+
+/* On a phone the page passes right under the bars, so the glass there is denser */
+@media (max-width: 860px) {
+  :root :is(.dock, .mode).glass:not(.demo *) { --thick: .72; backdrop-filter: blur(14px) }
+  :root[data-theme=light] :is(.dock, .mode).glass:not(.demo *) { --thick: .74 }
+}

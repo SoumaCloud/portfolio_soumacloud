@@ -1,12 +1,15 @@
 import { defineConfig } from 'vite'
-import { existsSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { details, home, pages } from './src/pages.js'
+import { details, home, legal, pages } from './src/pages.js'
 import { origin, shell } from './src/shell.js'
 import { markdown } from './src/agent.js'
 
-const all = [home, ...pages, ...details]
+const all = [home, ...pages, ...details, legal]
 const at = p => new URL(p, import.meta.url).pathname
+// A project picture keeps its name when it changes, and browsers keep it for days. So its address carries a stamp of its content.
+const stamp = html => html.replace(/\/work\/art-[\w-]+\.webp/g, path => `${path}?${createHash('sha1').update(readFileSync(at(`./public${path}`))).digest('hex').slice(0, 8)}`)
 
 // Each .html file only names its page. The markup is made here, so pages work before (and without) JavaScript.
 const render = {
@@ -23,7 +26,7 @@ const render = {
       if (!page) return html
       const file = at(`./src/sections/${page.section}.js`)
       const body = existsSync(file) ? (await import(`${pathToFileURL(file)}?t=${Date.now()}`)).default(page) : ''
-      return shell(page, body)
+      return stamp(shell(page, body))
     }
   }
 }

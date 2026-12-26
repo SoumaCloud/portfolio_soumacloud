@@ -1,69 +1,72 @@
-.skip { position: fixed; z-index: 100; left: 1rem; top: -5rem; background: var(--mark); color: var(--ink); padding: .7rem 1.1rem }
+.skip { position: fixed; z-index: 100; left: 1rem; top: -5rem; background: var(--moon); color: var(--night); padding: .7rem 1.1rem }
 .skip:focus { top: 1rem }
 
 /* Menu */
-.dock { position: fixed; z-index: 50; top: max(1rem, env(safe-area-inset-top)); left: 50%; translate: -50% 0; display: flex; align-items: stretch; font: 560 .97rem/1.3 var(--font); white-space: nowrap; view-transition-name: dock; --tint: rgb(var(--pane) / .42) }
+.dock { position: fixed; z-index: 50; top: max(1rem, env(safe-area-inset-top)); left: 50%; translate: -50% 0; display: flex; align-items: stretch; width: max-content; font: 560 .97rem/1.3 var(--font); white-space: nowrap; view-transition-name: dock; --tint: rgb(var(--pane) / .42) }
 .dock a { text-decoration: none; display: flex; align-items: center; min-height: 3rem; padding: 0 1.05rem }
-.dock-name { font-size: 1.05rem; font-weight: 720; font-stretch: 118%; letter-spacing: -.02em; padding-inline: 1.25rem !important; border-right: 1px solid var(--line) }
+.dock-name { font-size: 1.05rem; font-weight: 660; font-stretch: 118%; letter-spacing: -.02em; padding-inline: 1.25rem .8rem !important }
 .dock-name svg { flex: none; width: 1.15rem; height: 1.15rem; margin-right: .5rem }
 .dock nav { display: flex }
 .dock nav .dock-home { display: none }      /* on a wide screen his name leads home */
-.dock nav a { transition: background .2s, color .2s }
+.dock nav a { color: var(--soft); transition: background .2s, color .2s }
 .dock nav svg { display: none }
-.dock nav a:hover { background: rgb(var(--lav) / .16) }
-.dock nav a[aria-current], .mode button[aria-pressed=true] { background: var(--on); color: var(--on-ink); box-shadow: inset 0 -2px var(--mark) }
+.dock nav a:hover { color: var(--moon) }
+.dock nav a[aria-current], .mode button[aria-pressed=true] { background: var(--on); color: var(--on-ink); box-shadow: var(--on-glow) }
 .dock a:focus-visible { outline-offset: -4px }
-@supports (animation-timeline: scroll()) {       /* how far down the page you are */
-  .dock::before { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--c); transform-origin: 0 0; animation: far linear both; animation-timeline: scroll() }
-  @keyframes far { from { transform: scaleX(0) } }
-}
 
 /* The switch: ooze hangs in the pane and pours out when you press it */
-.switch { position: fixed; z-index: 51; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); width: 3rem; height: 3rem; overflow: hidden; background: #f7f6f9; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .9), inset 0 -8px 12px -8px rgb(62 52 130 / .4), 0 14px 26px -14px rgb(0 0 0 / .8) }
+.switch { position: fixed; z-index: 51; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); width: 3rem; height: 3rem; overflow: hidden; background: #e9e8e5; box-shadow: inset 0 0 0 1px #fff, inset 0 -8px 12px -8px rgb(0 0 0 / .4), 0 14px 26px -14px rgb(0 0 0 / .8) }
 .switch svg { width: 100%; height: 100%; overflow: visible }
 .drip { fill: #08070c; transition: transform .7s var(--ease) }
 .switch:hover .drip, .switch:focus-visible .drip { transform: translateY(9px) scaleY(1.08) }
-[data-theme=light] .switch { background: #08070c; box-shadow: inset 0 0 0 1px #08070c, 0 14px 26px -16px rgb(30 24 70 / .8) }
-[data-theme=light] .drip { fill: #f7f6f9 }
+[data-theme=light] .switch { background: #08070c; box-shadow: inset 0 0 0 1px #08070c, 0 14px 26px -16px rgb(0 0 0 / .7) }
+[data-theme=light] .drip { fill: var(--night) }
 .ooze { position: fixed; inset: 0; z-index: 90; width: 100%; height: 100%; pointer-events: none }
 
 /* The poster */
 #stage { position: fixed; inset: 0; height: 100lvh; z-index: 0; overflow: clip; --unit: calc(76svh / 748) }
 #stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
-#frost { z-index: 6 }
-html:not(.opening) #frost { display: none }
-#far { z-index: 1 }
+#film { z-index: 6 }
+html:not(.opening) #film { display: none }
 #near { z-index: 4 }
 .boy { position: absolute; z-index: 2; left: calc(50% - var(--head-x) * var(--unit)); top: calc(35.5svh - var(--head-y) * var(--unit)); width: calc(var(--box-w) * var(--unit)); height: auto; max-width: none }
 #stage > #boy { z-index: 2; inset: 0 auto auto 0; width: calc((var(--box-w) + 120) * var(--unit)); height: calc((var(--box-h) + 60) * var(--unit)); transform-origin: calc((var(--head-x) + 60) * var(--unit)) calc((var(--head-y) + 60) * var(--unit)); will-change: transform }
 .live .boy, .opening .boy { visibility: hidden }
 html:not(.live) .boy { scale: .84; transform-origin: 50% 100% }
-html.is-poster:not(.live):not(.opening) #stage { background: radial-gradient(circle at 50% 34svh, var(--ember) 0 17svh, rgb(var(--lav) / .5) 17.2svh 17.6svh, rgb(var(--lav) / .05) 18svh, transparent 40svh) }
+html.is-poster:not(.live):not(.opening) #stage { background:
+  linear-gradient(transparent 70svh, rgb(from var(--ember) r g b / .6) 70svh, rgb(from var(--ember) r g b / .07) 70.3svh, transparent),
+  radial-gradient(44svh circle at 50% 34svh, rgb(from var(--ember) r g b / .30), transparent) }
+html.is-poster:not(.live):not(.opening) #stage::before { content: ''; position: absolute; inset: 17svh auto auto calc(50% - 17svh); width: 34svh; aspect-ratio: 1; border-radius: 50%; background: var(--ember); box-shadow: 0 0 1.2svh rgb(255 255 255 / .5), 0 0 9svh rgb(from var(--ember) r g b / .5) }
+html.flat:not([data-theme=light]) .greeting { color: #dfe7f2 }
+html.flat.is-page #stage { background: radial-gradient(38rem circle at 88% 0, rgb(from var(--c) r g b / .26), transparent 72%) }
 
-/* Everything that orbits. Without the scene the projects sit in a plain row. */
-@property --round { syntax: '<angle>'; inherits: true; initial-value: 0deg }
+/* Everything that orbits. Without the scene the projects sit in a plain row. With it each one is a planet, painted by main.js; what is left here is what you press and read. */
 .ring-cards { position: absolute; z-index: 5; inset: 5.4rem 0 auto; display: flex; justify-content: center; gap: .7rem }
 html:not(.live) .ring-list, html:not(.live) .card-text { display: none }
 html:not(.live) .card { width: 9rem }
 .js:not(.live, .flat) .ring-cards { visibility: hidden }
 html:not(.js) :is(.mode, .switch) { display: none }
 .live .orbit, .live .ring-list, .live .ring-cards { position: static; display: contents }
-.live .card { position: absolute; left: 0; top: 0; width: clamp(16rem, 24vw, 24rem); will-change: transform; --w: 0 }
-.card a { --round: 0deg; position: relative; display: block; text-decoration: none; background: #08070c; box-shadow: 0 30px 60px -20px rgb(0 0 0 / calc(.25 + .6 * var(--w))), inset 0 0 0 1px rgb(255 255 255 / .16); transition: --round 1.1s var(--ease) }
-.card img { width: 100%; height: auto; transition: filter .4s; filter: brightness(calc(.72 + .32 * var(--w))) }
-.card a::before { content: ''; position: absolute; z-index: 2; inset: -9px; padding: 2px; pointer-events: none; background: conic-gradient(from -45deg, var(--c), #fff 12%, var(--c) 30%, var(--c)); mask: conic-gradient(from -45deg, #000 var(--round), transparent 0) intersect, linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0) }
-.card.front a { --round: 360deg }
-.card-text { position: absolute; inset: auto 0 0; display: grid; gap: .15rem; padding: 3.2rem 1.2rem 1rem; color: #f5f4fa; background: linear-gradient(transparent, rgb(5 4 7 / .72) 42%, rgb(5 4 7 / .9)); opacity: clamp(0, calc(var(--w) * 3 - 2), 1) }
-.card strong { font: 780 expanded 1.55rem/1.1 var(--font); letter-spacing: -.03em; color: color-mix(in oklab, var(--c) 78%, #fff) }
+.live .card { position: absolute; left: 0; top: 0; width: clamp(16rem, 24vw, 24rem); will-change: transform }
+.card a { position: relative; display: block; text-decoration: none }
+.card img { width: 100%; height: auto }
+.live .card img { visibility: hidden }
+.card-text { position: absolute; inset: auto 0 0; display: grid; gap: .15rem; padding: 3.2rem 1.2rem 1rem; color: #d6d5d3; background: linear-gradient(transparent, rgb(0 0 0 / .66) 46%, rgb(0 0 0 / .88)); opacity: 0 }
+.card strong { font: 660 expanded 1.55rem/1.1 var(--font); letter-spacing: -.03em; color: #f3f2ef }
 .card-text span { font-size: 1rem; line-height: 1.35; text-wrap: balance }
-.live .orb { position: absolute; left: 0; top: 0; width: 7rem; margin: -1.5rem 0 0 -3.5rem; will-change: transform }
+.live .orb { position: absolute; left: 0; top: 0; width: 7rem; margin: -2.4rem 0 0 -3.5rem; will-change: transform }
 .orb a { display: grid; justify-items: center; gap: .35rem; text-decoration: none; font: 580 .86rem/1.15 var(--font) }
-.orb-glass { --tint: rgb(var(--pane) / .3); width: 3rem; height: 3rem; display: grid; place-items: center; transition: scale .35s var(--ease), background .2s, color .2s }
+.orb-glass { background: rgb(var(--pane) / .7); width: 3rem; height: 3rem; display: grid; place-items: center; transition: scale .35s var(--ease), background .2s, color .2s }
 .orb-glass svg { width: 1.35rem; height: 1.35rem }
-.orb-label { padding: .12rem .4rem .16rem; background: rgb(var(--pane) / .5) }
+/* With the scene running each tab is a block of smoked glass from Blender (tools/stage.py), seen from 41 sides: main.js paints it and turns it with the ring */
+.live .orb-glass { width: 4.8rem; height: 4.8rem; margin-bottom: -.8rem; visibility: hidden }
+.orb-label { position: relative; padding: .12rem .4rem .16rem; background: rgb(var(--pane) / .5) }
+[data-theme=light] .orb-label { background: rgb(var(--pane) / .86) }
 .orb-letter { font: 780 expanded 1.1rem/1 var(--font) }
-.orb a:hover .orb-glass, .orb a:focus-visible .orb-glass { scale: 1.14; background: var(--ember); color: var(--ink) }
+html:not(.live) .orb a:is(:hover, :focus-visible) .orb-glass { background: var(--ember); color: var(--ink) }
+.orb a:is(:hover, :focus-visible) .orb-label { color: var(--sun) }
 .adrift :is(.orb, .card) { visibility: hidden }
+.on-sun { cursor: pointer }
 
 main { position: relative }
 .is-poster:not(.is-home), .is-poster:not(.is-home) body { height: 100svh; overflow: clip }
@@ -78,6 +81,8 @@ main { position: relative }
 .cue svg { transition: translate .3s var(--ease) }
 .cue:hover svg { translate: 0 4px }
 .profiles { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.4rem }
+.profiles + .fine { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.4rem; margin-top: 1.5rem; font-size: .9rem; color: var(--mist) }
+.fine a { color: inherit }
 
 /* The opening: a dark room, the name is written, then the sun comes up behind him */
 .opening .greeting { transform: translate(var(--dx, 0), var(--dy, -40svh)) }
@@ -88,39 +93,44 @@ main { position: relative }
 .opening.revealed :is(.orb, .card) { opacity: 1; transition: opacity .9s calc(var(--i, 0) * 60ms) }
 
 /* The scroll: text on one side, him on the other */
-.chapter { min-height: 100svh; display: grid; align-items: center; padding-block: 6.5rem clamp(4rem, 9svh, 7rem) }
-.column { width: min(100%, 41rem) }
+/* Half a screen of empty sky between two chapters: that is where the eclipse happens */
+.chapter { min-height: 140svh; display: grid; align-items: center; padding-block: 6.5rem; scroll-margin-top: -21svh }
+.chapter:has(.arena) { min-height: 120svh; scroll-margin-top: -6svh }
+.column { width: min(100%, 43rem) }
 .column-right { margin-left: auto }
 .column .lede { max-width: 54ch }
-.screen { display: block; margin-top: 2rem; padding: 10px; transition: translate .5s var(--ease) }
+.screen { display: block; margin-top: 3rem; transition: translate .5s var(--ease) }
 .screen:hover { translate: 0 -3px }
-.screen img { width: 100%; height: min(25rem, 46svh); object-fit: cover }
+.screen img { width: 100%; height: min(26rem, 43svh); object-fit: cover }
 .screen video { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0 }
-.column .screen video { aspect-ratio: auto; height: min(23rem, 42svh) }
-.go { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin-top: 2rem }
+.column .screen video { aspect-ratio: auto; height: min(24rem, 40svh) }
+.column .screen .film { height: min(26rem, 43svh); object-position: 50% 50% }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 2rem; margin-top: 2.75rem }
 .go a:not(.button) { padding-block: .6rem }
 
-/* Each project is a band of its own colour. The one in the middle of the screen is lit. */
-.bands { display: grid; gap: 8px; margin-top: 2.25rem }
-.band { --tint: color-mix(in oklab, var(--c) 24%, rgb(var(--pane) / .30)); overflow: hidden; display: grid; align-content: center; gap: .25rem; min-height: 6.9rem; padding: .9rem 38% .9rem 1.5rem; text-decoration: none; transition: color .3s }
-.band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(135deg, rgb(255 255 255 / .5), transparent 34%, transparent 60%), linear-gradient(90deg, var(--c) 52%, transparent 78%); transform: scaleX(0); transform-origin: 100% 0; transition: transform .55s var(--ease) }
-.band img { position: absolute; z-index: -2; right: 0; top: 0; width: 46%; height: 100%; object-fit: cover; mask: linear-gradient(90deg, transparent, #000 45%); transition: scale .8s var(--ease) }
-.band.lit img { scale: 1.08 }
-.band strong { font: 760 expanded clamp(1.45rem, 2.2vw, 2rem)/1.1 var(--font); letter-spacing: -.03em; color: oklch(from var(--c) var(--deep) c h); transition: color .3s }
+/* Each project is a pane of black glass. The one in the middle of the screen is lit, and its name takes its colour. */
+.bands { display: grid; gap: 12px; margin-top: 3rem }
+.band { overflow: clip; display: grid; align-content: center; gap: .25rem; min-height: 6.9rem; padding: .9rem 44% .9rem 1.5rem; text-decoration: none; transition: color .3s }
+.band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(var(--veil) / .08); opacity: 0; transition: opacity .6s var(--ease) }
+.band :is(img, video) { position: absolute; z-index: -2; right: 0; top: -16%; width: 46%; height: 132%; object-fit: cover; mask: linear-gradient(90deg, transparent, #000 45%); transition: scale .8s var(--ease) }
+.band.lit :is(img, video) { scale: 1.08 }
+.band strong { font: 620 expanded clamp(1.45rem, 2.2vw, 2rem)/1.1 var(--font); letter-spacing: -.03em; transition: color .3s }
 .band span { color: var(--soft); transition: color .3s; text-wrap: balance }
-.band.lit::before { transform: none; transform-origin: 0 0 }
-.band.lit strong, .band.lit span { color: var(--ink) }
+.band.lit::before { opacity: 1 }
+.band.lit strong { color: var(--hl) }
+.band.lit span { color: var(--moon) }
 
-.tally { display: grid; gap: 1.1rem; margin-top: 2.5rem }
-.tally div { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 1rem }
-.tally dt { font: 640 1.1rem/1.2 var(--font) }
-.tally dd { display: flex; align-items: center; gap: .9rem; font: 700 1.1rem/1 var(--font); font-variant-numeric: tabular-nums; color: var(--sun) }
-.squares { display: flex; gap: 5px }
-.squares i { width: clamp(.8rem, 1.6vw, 1.4rem); aspect-ratio: 1; background: linear-gradient(135deg, rgb(255 255 255 / .75), transparent 45%), var(--ember); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35) }
+.huge { display: block; margin: 0 0 .1em; font-size: clamp(8rem, 17vw, 15rem); font-weight: 540; line-height: .8; letter-spacing: -.055em }
+.tally { margin-top: 3rem }
+.tally div { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 1rem; padding-block: 1.1rem; border-top: 1px solid var(--line) }
+.tally dt { font: 560 1.1rem/1.2 var(--font) }
+.tally dd { display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; font: 560 1.1rem/1 var(--font); font-variant-numeric: tabular-nums }
+.beam { position: relative; width: calc(var(--n) * (100% - 3rem)); height: 2px; transform-origin: 0; background: linear-gradient(90deg, transparent, var(--moon)) }
+.beam::after { content: ''; position: absolute; right: 0; top: -2px; width: 6px; height: 6px; background: var(--ember) }
 
-.skills { margin-top: 1.75rem; border-top: 1px solid var(--line) }
-.skills li { display: grid; gap: .2rem; padding-block: 1.15rem; border-bottom: 1px solid var(--line) }
-.skills strong { font: 680 var(--h3)/1.2 var(--font) }
+.skills { margin-top: 3rem; border-top: 1px solid var(--line) }
+.skills li { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; gap: 1.5rem; padding-block: 1.75rem; border-bottom: 1px solid var(--line) }
+.skills strong { font: 580 var(--h3)/1.2 var(--font); font-stretch: 112%; letter-spacing: -.015em }
 .skills span { color: var(--soft) }
 
 .chapter-end { min-height: 100svh; align-content: end; justify-items: center; text-align: center; padding: 0 var(--gutter) max(7svh, 2.5rem) }
@@ -133,7 +143,7 @@ main { position: relative }
 .next { position: relative; z-index: 1; margin-top: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--line); transition: background .3s }
 .next a { display: grid; gap: .4rem; padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5rem); text-decoration: none }
 .next span { color: var(--mist); transition: color .3s }
-.next strong { font: 760 expanded var(--h2)/1.1 var(--font); letter-spacing: -.035em; color: oklch(from var(--c) var(--deep) c h); transition: color .3s }
+.next strong { font: 600 expanded var(--h2)/1.1 var(--font); letter-spacing: -.035em; justify-self: start; transition: color .3s }
 .next:hover { background: var(--c) }
 .next:hover :is(strong, span) { color: var(--ink) }
 
@@ -159,23 +169,20 @@ main { position: relative }
   .card-text span { font-size: .88rem }
   html:not(.live) .card:nth-child(n+4) { display: none }
   .profiles .button { padding: .7rem 1rem }
-  .chapter { padding-block: 5rem }
+  .chapter { min-height: 130svh; padding-block: 5rem; scroll-margin-top: 0px }
   .chapter-end { padding: 0 var(--gutter) 7rem }
-  .band { min-height: 6.6rem; padding: .9rem 34% .9rem 1.1rem }
-  .screen img { height: auto }
+  .band { min-height: 6.6rem; padding: .9rem 40% .9rem 1.1rem }
+  .screen img, .column .screen .film { height: auto }
   .tally div { grid-template-columns: 6.6rem 1fr; gap: .6rem }
-  .tally dd { gap: .6rem }
   .cues { white-space: nowrap }
   .dock nav { font-size: clamp(.58rem, 2.7vw, .8rem) }
-  .squares { gap: 3px }
-  .squares i { width: .72rem }
+  .skills li { grid-template-columns: 1fr; gap: .3rem }
   .column .screen video { height: auto; aspect-ratio: 16 / 10 }
   .is-page main { padding-top: 21svh }
   .next { padding-bottom: 4.5rem }
 }
 @media (max-width: 860px) and (max-height: 740px) { .live .card { width: min(13rem, 50vw) } .card strong { font-size: 1.05rem } }
-@media (max-width: 350px) { .tally div { grid-template-columns: 5.6rem 1fr } .tally dt { font-size: .95rem } .tally dd { gap: .4rem; flex-wrap: wrap } .squares { max-width: 9.5rem; flex-wrap: wrap } .cues { gap: 1.1rem; font-size: .92rem } .cue { font-size: inherit } }
-@media (prefers-reduced-motion: reduce) { .orb-glass, .button, .band, .band *, .band::before, .cue svg { transition: none } }
+@media (max-width: 350px) { .tally div { grid-template-columns: 5.6rem 1fr } .tally dt { font-size: .95rem } .cues { gap: 1.1rem; font-size: .92rem } .cue { font-size: inherit } }
 
 
 /* On white, black ice would vanish against his coat, so he waits until the name has settled */
@@ -195,19 +202,9 @@ main { position: relative }
 }
 .dock nav a > * { transition: height .5s var(--ease), opacity .3s }
 
-/* The cursor: a square that closes around things, a label over projects, and the layer the streak and the ice are drawn on */
-.trail { position: fixed; z-index: 79; inset: 0; width: 100vw; height: 100vh; display: none; pointer-events: none }
-.cursor { position: fixed; z-index: 80; inset: 0 auto auto 0; display: grid; place-items: center; pointer-events: none; contain: strict; opacity: 0; border: 1.5px solid var(--lavender); color: var(--ink); font: 700 1rem/1 var(--font); transition: opacity .25s, border-color .25s, background-color .25s }
-.cursor.seen { opacity: .75 }
-.cursor.seen.on { opacity: 1; border-color: var(--ember) }
-.cursor.seen.open { opacity: 1; border-color: #fff; background: var(--c) }
-.cursor.open::before { content: 'Open' }
-.opening .cursor { opacity: 0 }
-.dock nav .dock-play { color: var(--sun); border-left: 1px solid var(--line) }
-.dock-play[data-cut] span::after { content: ' ' attr(data-cut); font-variant-numeric: tabular-nums }
+.dock nav .dock-play { color: var(--sun) }
 .cues { display: flex; justify-content: center; gap: 1.9rem }
 .cue-play { color: var(--moon) }
-.cue, .switch { transition: translate .35s var(--ease) }
 
 /* Who is reading: people get the pictures, agents get the text */
 .mode { position: fixed; z-index: 51; top: max(1rem, env(safe-area-inset-top)); right: calc(max(1rem, env(safe-area-inset-right)) + 3.6rem); display: flex; height: 3rem; view-transition-name: mode }
@@ -229,17 +226,53 @@ main { position: relative }
   .tight .dock:not(:focus-within) nav a { min-height: 2.6rem; gap: 0 }
 }
 
-/* Text arrives with the scroll: headings are written from the left, sentences word by word, pictures come closer */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .chapter:not(.chapter-end) h2 { mask: linear-gradient(100deg, #000 45%, transparent 56%) 0 0 / 230% 100% no-repeat; animation: write linear both; animation-timeline: view(); animation-range: entry 40% cover 36% }
-    .words { view-timeline: --words }
-    .words i { font-style: normal; animation: say linear both; animation-timeline: --words; animation-range: cover calc(5% + var(--i) * 24%) cover calc(15% + var(--i) * 24%) }
-    .chapter .screen { animation: near linear both; animation-timeline: view(); animation-range: entry 0% cover 38% }
-    .is-page main :is(h2, h3):not(.demo *, .tile *) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 160% }
-    @keyframes write { from { mask-position: 100% 0; translate: 0 1.6rem } to { mask-position: 0 0 } }
-    @keyframes say { from { opacity: .1 } }
-    @keyframes near { from { scale: .9; opacity: .2 } }
-    @keyframes rise { from { opacity: 0; translate: 0 1.6rem } }
-  }
+/* Text arrives with the scroll, word by word; pictures open and come closer. Only place, size and opacity move: those cost a computer nothing while it scrolls. */
+@supports (animation-timeline: view()) {
+  .words { view-timeline: --words }
+  .words i { font-style: normal; animation: say linear both; animation-timeline: --words; animation-range: cover calc(5% + var(--i) * 24%) cover calc(15% + var(--i) * 24%) }
+  h2.words i { display: inline-block; animation-name: arrive; animation-range: cover calc(4% + var(--i) * 16%) cover calc(18% + var(--i) * 16%) }
+  /* A light passes over a pane from left to right as the page moves */
+  :is(.tile > a, .art, .show).glass::before { content: ''; position: absolute; z-index: 3; inset: 0 0 auto; height: 45%; pointer-events: none; background: radial-gradient(42% 100% at 50% 0, rgb(255 255 255 / .12), transparent); animation: pass linear both; animation-timeline: view() }
+  /* A picture opens like a blind while what is in it settles back */
+  .chapter .screen { view-timeline: --screen; overflow: clip; animation: appear linear both; animation-timeline: view(); animation-range: entry 0% entry 60% }
+  .chapter .screen::before { content: ''; position: absolute; z-index: 1; inset: 0; background: var(--night); transform-origin: 50% 0; pointer-events: none; animation: blind linear both; animation-timeline: --screen; animation-range: entry 5% entry 70% }
+  .chapter .screen > * { animation: settle linear both; animation-timeline: --screen; animation-range: entry 0% cover 60% }
+  /* The project pictures keep moving inside their frames for as long as the page does */
+  .chapter .screen > :is(.film, [src*='/art-']) { animation: travel linear both; animation-timeline: --screen; animation-range: cover }
+  :is(.tile-art, .art) > :is(.film, [src*='/art-']) { scale: 1.14; transform-origin: 50%; animation: glide linear both; animation-timeline: view() }
+  .tile a:hover .tile-art > :is(.film, [src*='/art-']) { scale: 1.17 }
+  .band { view-timeline: --band }
+  .band :is(img, video) { animation: slide linear both; animation-timeline: --band }
+  .beam { animation: draw linear both; animation-timeline: view(); animation-range: entry 0% cover 30% }
+  .is-page main :is(h2, h3):not(.demo *, .tile *) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 160% }
+  @keyframes pass { from { translate: -65% 0 } to { translate: 65% 0 } }
+  @keyframes draw { from { scale: 0 1 } }
+  @keyframes say { from { opacity: .1 } }
+  @keyframes arrive { from { opacity: 0; translate: 0 .55em } }
+  @keyframes appear { from { opacity: 0 } }
+  @keyframes blind { to { scale: 1 0 } }
+  @keyframes settle { from { scale: 1.22 } }
+  @keyframes travel { from { scale: 1.34; translate: 0 9% } to { scale: 1.12; translate: 0 -5.5% } }
+  @keyframes glide { from { translate: 0 6.5% } to { translate: 0 -6.5% } }
+  @keyframes slide { from { translate: 0 10% } to { translate: 0 -10% } }
+  @keyframes rise { from { opacity: 0; translate: 0 1.6rem } }
 }
+
+/* The cursor is a blade: light follows it, and a square closes around what can be pressed (cursor.js) */
+.trail { position: fixed; z-index: 79; inset: 0; width: 100vw; height: 100vh; display: none; pointer-events: none }
+.cursor { position: fixed; z-index: 80; inset: 0 auto auto 0; display: grid; place-items: center; pointer-events: none; contain: strict; opacity: 0; border: 1.5px solid var(--moon); color: var(--ink); font: 700 1rem/1 var(--font); transition: opacity .25s, border-color .25s, background-color .25s }
+.cursor.seen { opacity: .7 }
+.cursor.seen.on { opacity: 1; border-color: var(--ember) }
+.cursor.seen.open { opacity: 1; border-color: var(--c); background: var(--c) }
+.cursor.open::before { content: 'Open' }
+.opening .cursor { opacity: 0 }
+.dock-play[data-cut] span::after { content: ' ' attr(data-cut); font-variant-numeric: tabular-nums }
+
+/* A slow computer gets the same glass without the frost (main.js decides) */
+.lite .glass { -webkit-backdrop-filter: none !important; backdrop-filter: none !important }
+.lite .glass:not(.dock, .mode, .button) { --tint: rgb(var(--pane) / .9) }
+.lite :is(.dock, .mode, .button) { --thick: .88 !important }
+
+/* Certificates and screenshots are real, so they come in every colour. Until you point at them they are black and white. */
+:is(.medal-pane, .show) img { filter: grayscale(1) brightness(.9); transition: filter .7s var(--ease) }
+:is(.medal-pane, .show) img:hover { filter: none }

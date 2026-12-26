@@ -1,6 +1,9 @@
 // The projects: their colour, their facts (all from their own README files) and their picture.
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
+// Three fixed colours and white. As words they are a little darker on the white theme (tokens.css).
+const ORANGE = '#f58a36', RED = '#e5504a', LAVENDER = '#bdb0f7', WHITE = '#eceaee', WORDS = { [ORANGE]: 'sun', [RED]: 'red', [LAVENDER]: 'lavender', [WHITE]: 'moon' }
+
 // ---- Drawn architecture. Nodes: x, y (centre), width, title, second line, kind. Edges: corner points. ----
 
 const route = pts => 'M' + pts.map(p => p.join(' ')).join('L')
@@ -91,62 +94,58 @@ const table = (caption, head, rows) => `<table><caption>${caption}</caption><the
 // what: how it works. facts: short label and value. more: a table or a note with numbers. limits: said openly.
 export const work = [
   {
-    id: 'avents', name: 'Avents', repo: 'froth-labs/Avents', color: '#ff8a2b',
-    say: 'An alarm that rings before the fire',
-    alt: 'Nine columns climb toward a line of light. The last three, not yet real, are orange glass, and a small light is already on before the line is reached.',
-    line: 'An event pipeline on Kafka that warns before a limit is crossed',
-    text: 'Every event is checked, normalised, archived and scored for anomalies as it arrives. The platform also forecasts its own load, so an alert can come before the outage instead of after it.',
+    id: 'avents', name: 'Avents', repo: 'froth-labs/Avents', color: ORANGE,
+    alt: 'Slabs of black glass climb toward a line of light. The last four, not yet real, are orange glass, and a small light is already on before the line is reached.',
+    line: 'A Kafka event pipeline that warns before a limit is reached',
+    text: 'Avents validates, normalises and archives every event, and scores it for anomalies as it arrives. It also forecasts its own load, so an alert can go out before something fails.',
     art: aventsWide + aventsTall,
     what: [
-      ['Nothing bad gets through', 'A Spring Boot service validates each event against a schema. Malformed ones go to a dead-letter topic with the reason attached.'],
-      ['Nothing gets lost', 'Kafka offsets are committed only after an event is stored in S3. If an upload fails, the archiver rewinds and tries again.'],
-      ['Problems are scored, then explained', 'Each event is compared with its own baseline. For an anomaly, the service looks up the neighbouring systems in Neo4j and a local language model writes a repair playbook.'],
-      ['Trouble is seen early', 'Every minute, a forecasting service reads the last hour of metrics and predicts the next one.']
+      ['Validation', 'A Spring Boot service validates each event against a schema. Malformed ones go to a dead-letter topic with the reason attached.'],
+      ['Archiving', 'Kafka offsets are committed only after an event is stored in S3. If an upload fails, the archiver rewinds and tries again.'],
+      ['Anomaly scoring', 'Each event is compared with its own baseline. For an anomaly, the service looks up the neighbouring systems in Neo4j and a local language model writes a repair playbook.'],
+      ['Forecasting', 'Every minute, a forecasting service reads the last hour of metrics and predicts the next one.']
     ],
     facts: [['Services', 'Java 17, Spring Boot 3, Python, FastAPI'], ['Data', 'Kafka, S3, Neo4j'], ['Forecasting', 'PyTorch, Temporal Fusion Transformer'], ['Runs on', 'Kubernetes, AWS EKS with Terraform'], ['Watched by', 'Prometheus, Grafana']],
-    limits: 'It is designed for 10,000 events a second. That is a target, not a measurement.'
+    limits: 'The design target is 10,000 events a second. I have not measured it at that rate.'
   },
   {
-    id: 'redshot', name: 'redshot', repo: 'SoumaCloud/redshot', color: '#ff6f61',
-    say: 'A failing test your AI can’t talk its way out of',
-    alt: 'A padlock of red glass with a chrome shackle.',
-    line: 'Turns a bug report into a failing test a coding agent can’t fake',
-    text: 'When an AI agent writes the test for a bug, it tends to copy the bug into the test, or to edit the test until it passes. redshot puts code between the report and the green tick.',
+    id: 'redshot', name: 'redshot', repo: 'SoumaCloud/redshot', color: RED,
+    alt: 'A black glass padlock with a titanium shackle. Red light comes through the keyhole.',
+    line: 'Turns a bug report into a failing test that coding agents can’t edit',
+    text: 'When an AI agent writes the test for a bug, it often copies the bug into the test, or edits the test until it passes. redshot makes the agent write down the correct result first, and then locks the test.',
     art: `<div class="cart-art"><img class="cart" src="/work/redshot-cart.webp" width="420" height="260" loading="lazy" decoding="async" alt="The bug report: a shopping cart whose total reads dollar NaN.">
       <pre class="shell" role="group" aria-label="redshot in a terminal, copied from its README">${shell.map(([c, t]) => `<span class="${c}">${c === 'cmd' ? t : esc(t)}</span>`).join('')}</pre></div>`,
     what: [
-      ['Blindfold', 'The agent can’t read the source until it has written down what should happen.'],
-      ['Red for the right reason', 'The test runs three times and has to fail on exactly that expected value. A timeout or a wrong selector doesn’t count.'],
-      ['Locked', 'Once it fails correctly, the test can’t be edited, only satisfied. A check in CI catches any change made around the lock.'],
-      ['Unlocked by the fix', 'The lock opens when the same test passes three times out of three.']
+      ['Expected result first', 'The agent can’t read the source until it has written down what should happen.'],
+      ['Checked failure', 'The test runs three times and has to fail on exactly that expected value. A timeout or a wrong selector doesn’t count.'],
+      ['Lock', 'Once the test fails correctly, it can’t be edited. A check in CI catches any change made around the lock.'],
+      ['Unlock', 'The lock opens when the same test passes three times out of three.']
     ],
     facts: [['Written in', 'Rust'], ['Comes as', 'A Claude Code plugin and a command-line tool'], ['Tests with', 'Playwright, pytest'], ['Works on', 'Web pages, HTTP APIs, background jobs']],
     more: table('Measured by its own test suite', ['Check', 'Result'], [['Test failures sorted correctly', '29 of 29'], ['Attempts to cheat that were blocked', '57 of 57'], ['Normal commands blocked by mistake', '1 of 21'], ['Time added to each command', '6 ms median']]),
-    limits: 'The lock is a guardrail, not a sandbox. That is why the same check also runs in CI.'
+    limits: 'The lock is not a sandbox and can be worked around, so the same check also runs in CI.'
   },
   {
-    id: 'clobber', name: 'Clobber', repo: 'SoumaCloud/clobber', color: '#6ea8ff',
-    say: 'A memory that notices who overwrote whom',
-    alt: 'A chain of chrome and glass links. One link glows orange.',
+    id: 'clobber', name: 'Clobber', repo: 'SoumaCloud/clobber', color: RED,
+    alt: 'A chain of titanium and glass links. One link is red glass.',
     line: 'Shared memory for AI agents that catches lost updates',
-    text: 'Agents that share a memory read it, think for a few seconds, then write. If a teammate changed the same thing in between, that work is quietly lost. Clobber keeps the memory as a graph and checks every write against it.',
+    text: 'Agents read the shared memory, think for a few seconds, then write. If another agent changed the same thing in between, that change is lost. Clobber stores the memory as a graph and checks every write against it.',
     art: `<figure><img src="/work/clobber-graph.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="A dense graph of five agents, a hundred facts and three tasks, crossed by many bright links."></figure>`,
     what: [
-      ['One question on every write', 'Did a teammate change this after you last read it? The answer is a pattern in the graph.'],
-      ['No gap to slip through', 'The check runs in the same database transaction as the write, so two agents writing at the same moment can’t both pass.'],
-      ['Report or refuse', 'Shadow mode lets the write through and records what it missed. Protect mode refuses it, and the agent reads again.'],
-      ['Follow the damage', 'Because each fact links to the one it was built on, every later mistake can be traced back to the first.']
+      ['Check on write', 'For every write, a graph query looks for a change another agent made after you last read that fact.'],
+      ['One transaction', 'The check runs in the same database transaction as the write, so two agents writing at the same moment can’t both pass.'],
+      ['Shadow and protect', 'Shadow mode lets the write through and records what it overwrote. Protect mode refuses it, and the agent has to read again.'],
+      ['Tracing', 'Each fact links to the one it was built on, so a wrong value can be traced back to where it started.']
     ],
     facts: [['Written in', 'Rust and Cypher'], ['Database', 'Relate, embedded in one file'], ['Grew out of', 'The stale-write check in BAiD'], ['Licence', 'Apache 2.0']],
     more: table('Five simulated agents, 100 updates to three tasks', ['Mode', 'Updates lost', 'What Clobber did'], [['Off', '66', 'Nothing'], ['Shadow', '71', 'Recorded all 71'], ['Protect', '0', 'Refused 98, agents retried']]),
     limits: 'The agents in the demo are simulated. With 50 agents on five tasks, writes retry a lot and the slowest take seconds.'
   },
   {
-    id: 'hunkledger', name: 'hunkledger', repo: 'SoumaCloud/hunkledger', color: '#8fd06a',
-    say: 'Finds the edits your AI never mentioned',
-    alt: 'A stack of dark slabs. One, of green glass, has slid out.',
+    id: 'hunkledger', name: 'hunkledger', repo: 'SoumaCloud/hunkledger', color: WHITE,
+    alt: 'A stack of black glass slabs. One, of clear glass, has slid out.',
     line: 'Finds the changes a coding agent made that nobody asked for',
-    text: 'Ask an agent for one fix and you often get three extra edits. hunkledger traces every change back to your request, and moves the ones you never asked for to a branch of their own.',
+    text: 'Ask a coding agent for one fix and you often get extra edits with it. hunkledger traces every change back to your request, and moves the ones you did not ask for to a separate branch.',
     art: `<div class="split" role="group" aria-label="The example from hunkledger’s demo">
       <div class="ask"><p>The request</p><blockquote>Fix the timezone bug in date parsing. Do not touch the public API.</blockquote></div>
       <div class="trunk"><p>Asked for, stays</p>
@@ -159,36 +158,34 @@ export const work = [
     </div>`,
     what: [
       ['Trace', 'Each change is matched to the prompt and the tool call that made it. This part runs locally and calls no model.'],
-      ['Judge', 'A fresh reviewer, who never saw the agent’s reasoning, decides whether each change serves the request.'],
+      ['Review', 'A fresh reviewer, who never saw the agent’s reasoning, decides whether each change serves the request.'],
       ['Split', 'One command moves the unrequested changes to a local branch. The work you asked for stays where it is.'],
-      ['Gate', 'As a GitHub Action it can fail a pull request that breaks a rule such as “do not edit api.js”.']
+      ['CI check', 'As a GitHub Action it can fail a pull request that breaks a rule such as “do not edit api.js”.']
     ],
     facts: [['Written in', 'JavaScript, for Node.js 20 and later'], ['Comes as', 'A command-line tool, a Claude Code plugin and a GitHub Action'], ['Reads', 'Claude Code and Codex sessions']],
     more: table('30 written test sessions with 64 labelled changes', ['Changes', 'Result'], [['Unrequested, and found', '24 of 24'], ['Requested, but flagged by mistake', '0 of 40']]),
-    limits: 'Those sessions are short and written for the test. They say nothing about accuracy on real work yet.'
+    limits: 'These sessions are short and were written for the test. I have not measured accuracy on real work yet.'
   },
   {
-    id: 'ayuvox', name: 'Ayuvox', repo: 'SoumaCloud/ayuvox', color: '#45d0c0',
-    say: 'The visit lasts fifteen minutes. This is for the days after',
-    alt: 'A capsule, half teal glass, over rings on still water.',
-    line: 'Care between clinic visits, by voice, in three languages',
-    text: 'A consultation lasts fifteen minutes. Diabetes lasts every day after it. Patients answer daily check-ins by speaking English, Hindi or Bengali, and their doctor sees what changed.',
+    id: 'ayuvox', name: 'Ayuvox', repo: 'SoumaCloud/ayuvox', color: LAVENDER,
+    alt: 'A capsule, half glass with a lavender light inside, over rings on still water.',
+    line: 'Daily voice check-ins for patients between clinic visits',
+    text: 'Patients with a long-term illness such as diabetes answer a short check-in every day by speaking English, Hindi or Bengali. Their doctor can see what changed.',
     art: phone('bengali', 'The patient’s check-in screen in Bengali.') + phone('hindi', 'The same screen in Hindi.') + phone('english', 'The same screen in English, with a daily voice check-in and a care plan.'),
     what: [
-      ['It listens', 'Speech becomes text. Plain rules read it first, and a model helps only when they can’t.'],
-      ['It asks instead of guessing', 'If a name, a time or an illness is unclear, it asks one short question.'],
-      ['It waits for a yes', 'Every change is read back aloud. Nothing is saved until the person agrees.'],
-      ['It knows its limits', 'Requests to change a dose or a treatment by voice are refused.']
+      ['Speech', 'Speech becomes text. Plain rules read it first, and a model helps only when they can’t.'],
+      ['Follow-up questions', 'If a name, a time or an illness is unclear, it asks one short question.'],
+      ['Confirmation', 'Every change is read back aloud. Nothing is saved until the person agrees.'],
+      ['Safety', 'Requests to change a dose or a treatment by voice are refused.']
     ],
     facts: [['Written in', 'Plain JavaScript on Node.js, no runtime dependencies'], ['Storage', 'SQLite, Cloudflare D1 or Supabase'], ['Speech', 'Google Gemini'], ['Checks', '118 automated tests']],
     limits: 'This is a prototype. Every patient and record in it is synthetic.'
   },
   {
-    id: 'akte', name: 'AKTE', repo: 'SoumaCloud/AKTE-Adaptive-AI-for-Personalized-Knowledge-Transformation', color: '#ffc23d',
-    say: 'One paper, rewritten for whoever is reading it',
+    id: 'akte', name: 'AKTE', repo: 'SoumaCloud/AKTE-Adaptive-AI-for-Personalized-Knowledge-Transformation', color: ORANGE,
     alt: 'Three pages of the same size carrying three, six and eleven lines of light.',
-    line: 'Rewrites a document for the person reading it',
-    text: 'Upload a paper or a policy, answer five questions made from it, and get the whole document back at your level: beginner, intermediate or expert. Four of us built it for the AI for Bharat Hackathon 2026, where it finished in the top four of the student track.',
+    line: 'Rewrites a document at your reading level',
+    text: 'Upload a paper or a policy and answer five questions about it. AKTE then rewrites the whole document for a beginner, an intermediate reader or an expert. Four of us built it for the AI for Bharat Hackathon 2026, where it finished in the top four of the student track.',
     art: akteFlow,
     what: [
       ['Read', 'A PDF or Word file goes to S3, which starts text extraction. Scanned pages work too.'],
@@ -199,7 +196,9 @@ export const work = [
     facts: [['Backend', 'AWS Lambda, S3, Textract, DynamoDB'], ['Models', 'Claude Haiku 3.5 and Amazon Nova Lite on Bedrock'], ['Front end', 'React']]
   }
 ]
-export const baid = { id: 'baid', name: 'BAiD', color: '#c9bcff', line: 'Stops AI agents overwriting each other in shared memory', say: 'Two agents, one memory. I stop one erasing the other', alt: 'Two spheres, one orange and one blue, reach for a glass cube with a light inside.', href: '/baid' }
+export const baid = { id: 'baid', name: 'BAiD', color: LAVENDER, line: 'Catches AI agents overwriting each other in shared memory', alt: 'Two spheres, one of black glass and one of titanium, reach for a glass cube with a light inside.', href: '/baid' }
+// The two colours of a project, for the page. On white a dark lavender would look purple, so BAiD's headings take the page's own.
+export const tone = p => `--c:${p.color};--hl:var(--${WORDS[p.color]})`
 export const to = p => p.href ?? `/projects/${p.id}`
-// The rendered still life of a project (see tools/render.mjs)
+// The rendered still life of a project (see tools/still.py)
 export const picture = (p, attrs = 'loading="lazy"', small = false) => `<img src="/work/art-${p.id}${small ? '-s' : ''}.webp" ${small ? 'width="640" height="400"' : `srcset="/work/art-${p.id}-s.webp 640w, /work/art-${p.id}.webp 1600w" sizes="(max-width: 860px) 92vw, 60vw" width="1600" height="1000"`} decoding="async" ${attrs}>`

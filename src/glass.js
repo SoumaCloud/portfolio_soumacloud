@@ -19,7 +19,7 @@ function lensMap(w, h, radius, depth) {
   return c.toDataURL()
 }
 
-export function setupGlass(dock) {
+export function setupGlass(dock, mode) {
   if (!navigator.userAgentData?.brands?.some(b => b.brand === 'Chromium')) return
   const svg = document.createElementNS(NS, 'svg')
   svg.setAttribute('class', 'sr'); svg.setAttribute('aria-hidden', 'true')
@@ -29,9 +29,8 @@ export function setupGlass(dock) {
     const size = `${dock.offsetWidth} ${dock.offsetHeight}`
     if (!dock.offsetWidth || size === drawn || document.documentElement.classList.contains('tight')) return
     drawn = size
-    const orb = document.querySelector('.orb-glass')
-    svg.innerHTML = [...(orb?.offsetWidth ? [['lens-orb', orb.offsetWidth, orb.offsetHeight, 20, 46]] : []), ['lens-dock', dock.offsetWidth, dock.offsetHeight, 16, 40]]
-      .map(([id, w, h, depth, scale]) => `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    svg.innerHTML = [['lens-dock', dock, 16, 44], ['lens-mode', mode, 16, 44]].filter(([, el]) => el?.offsetWidth)
+      .map(([id, el, depth, scale]) => [id, el.offsetWidth, el.offsetHeight, depth, scale]).map(([id, w, h, depth, scale]) => `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
         <feImage href="${lensMap(w, h, 0, depth)}" x="0" y="0" width="${w}" height="${h}" result="map"/>
         <feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/></filter>`).join('')
   }

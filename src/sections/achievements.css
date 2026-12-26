@@ -1,12 +1,12 @@
 .medals { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 5rem); margin-top: clamp(3rem, 6vw, 5rem) }
 .medal-wide { grid-row: span 2 }
-.medal-pane { --rx: 0deg; --ry: 0deg; --gx: 30%; --gy: 0%; position: relative; overflow: hidden; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s var(--ease); box-shadow: 0 30px 60px -30px #000 }
-.medal-pane::after { content: ''; position: absolute; inset: 0; background: radial-gradient(38rem circle at var(--gx) var(--gy), rgb(255 255 255 / .26), transparent 46%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16), inset 0 1.5px 1px rgb(255 255 255 / .35); pointer-events: none }
+.medal-pane { position: relative; overflow: hidden; box-shadow: 0 30px 60px -30px #000 }
+.medal-pane::after { content: ''; position: absolute; inset: 0; background: radial-gradient(38rem circle at 30% 0%, rgb(255 255 255 / .26), transparent 46%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16), inset 0 1.5px 1px rgb(255 255 255 / .35); pointer-events: none }
 .medal-pane img { width: 100%; height: auto }
 .medal-wide img { aspect-ratio: 1 / .94; object-fit: cover }
-.medal-code { background: linear-gradient(150deg, #1d2747, var(--dusk)); padding: 2.2rem 2rem }
+.medal-code { background: var(--dusk); padding: 2.2rem 2rem }
 .medal-code pre { font: 400 clamp(.86rem, 1.15vw, 1rem)/1.7 ui-monospace, 'SF Mono', Menlo, monospace; white-space: pre-wrap }
 .medal figcaption { margin-top: 1.4rem }
 .medal figcaption p { color: var(--mist); margin-top: .5rem }
-.medal figcaption a { color: var(--lavender) }
+.medal figcaption a { color: var(--moon) }
 @media (max-width: 860px) { .medals { grid-template-columns: 1fr } }

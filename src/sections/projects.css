@@ -1,32 +1,34 @@
-/* ---- The index: tiles in each project's colour, wide and narrow in turn ---- */
+/* ---- The index: tiles, wide and narrow in turn ---- */
 .tiles { display: grid; gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4rem) }
-.tile a { position: relative; display: grid; grid-template-rows: 1fr auto; height: 100%; min-height: 25rem; overflow: hidden; text-decoration: none; --tint: color-mix(in oklab, var(--c) 22%, rgb(var(--pane) / .35)); transition: translate .5s var(--ease) }
+.tile a { position: relative; display: grid; grid-template-rows: 1fr auto; height: 100%; min-height: 25rem; overflow: clip; text-decoration: none; transition: translate .5s var(--ease) }
 .tile a:hover, .tile a:focus-visible { translate: 0 -4px }
-.tile-art { position: relative; min-height: 0; height: clamp(15rem, 27vw, 24rem); overflow: hidden }
-.tile-art img { width: 100%; height: 100%; object-fit: cover }
+.tile-art { position: relative; min-height: clamp(15rem, 27vw, 24rem); overflow: clip }
+.tile-art :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
 .tile-art > * { transition: scale .6s var(--ease); transform-origin: 50% 0 }
 .tile a:hover .tile-art > * { scale: 1.025 }
-.tile-text { position: relative; min-height: 7.4rem; padding: 1.1rem 1.75rem 1.35rem; background: linear-gradient(135deg, rgb(255 255 255 / .42), transparent 36%, transparent 74%, rgb(255 255 255 / .28)), var(--c); color: var(--ink) }
-/* On black the panel is black too, and takes the project's colour only under the pointer */
-.tile-text { transition: background-color .35s, color .35s }
-html:not([data-theme=light]) .tile a:not(:hover, :focus-visible) .tile-text { background-image: linear-gradient(135deg, rgb(255 255 255 / .10), transparent 36%); background-color: var(--night); color: var(--soft) }
-html:not([data-theme=light]) .tile a:not(:hover, :focus-visible) h2 { color: var(--c) }
+.tile-text { position: relative; min-height: 7.4rem; padding: 1.1rem 1.75rem 1.35rem; background: var(--night); color: var(--soft); transition: background .35s, color .35s }
+.tile-text h2 { color: var(--moon); transition: color .35s }
+/* The panel takes the project's colour under the pointer */
+.tile a:is(:hover, :focus-visible) .tile-text { background: var(--c); color: var(--ink) }
+.tile a:is(:hover, :focus-visible) h2 { color: var(--ink) }
 .tile-text h2 { font-size: clamp(1.8rem, 2.7vw, 2.4rem) }
 .tile-text p { margin-top: .25rem; font-weight: 500 }
 .ayuvox-show { display: flex; justify-content: center; gap: clamp(.7rem, 1.6vw, 1.5rem) }
-.ayuvox-show img { width: calc((100% - 3rem) / 3); max-width: 15rem; height: auto; align-self: flex-start; box-shadow: 0 0 0 5px #020104, 0 0 0 6px color-mix(in oklab, var(--c) 55%, transparent) }
+.ayuvox-show img { width: calc((100% - 3rem) / 3); max-width: 15rem; height: auto; align-self: flex-start; box-shadow: 0 0 0 5px #020104, 0 0 0 6px rgb(var(--veil) / .4) }
+
+.projects .lede { max-width: 40ch }
 
 /* ---- One project ---- */
 .project-head { display: grid; justify-items: start }
 .back { font: 600 var(--small)/1 var(--display); color: var(--mist); text-decoration: none; padding-block: .8rem; margin-top: -1.6rem }
 .back:hover { color: var(--moon) }
-.project .page-title { font-size: clamp(2.6rem, 8vw, 7.2rem); color: oklch(from var(--c) var(--deep) c h) ; background: linear-gradient(120deg, color-mix(in oklab, var(--c) 45%, var(--moon)), oklch(from var(--c) var(--deep) c h) 45%); background-clip: text; -webkit-background-clip: text; color: transparent }
+.project .page-title { font-size: clamp(2.6rem, 8vw, 7.2rem) }
 .project-line { margin-top: .9rem; font: 680 expanded clamp(1.25rem, 2vw, 1.75rem)/1.25 var(--font); letter-spacing: -.02em; max-width: 26ch; text-wrap: balance }
 .project-head .lede { max-width: 58ch }
 .project-head .button { margin-top: 1.75rem }
-.art { margin-top: clamp(2.5rem, 5vw, 4.5rem); padding: 10px }
-.art img { width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover }
-.show { margin-top: clamp(2.5rem, 5vw, 4.5rem); padding: clamp(1.25rem, 3.4vw, 3.25rem); overflow: hidden; --tint: color-mix(in oklab, var(--c) 18%, rgb(var(--pane) / .35)) }
+.art { margin-top: clamp(2.5rem, 5vw, 4.5rem); overflow: clip }
+.art :is(img, video) { width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover }
+.show { margin-top: clamp(2.5rem, 5vw, 4.5rem); padding: clamp(1.25rem, 3.4vw, 3.25rem); overflow: clip }
 .show img { height: auto }
 .clobber-show { padding: 0; aspect-ratio: 16 / 9; display: grid; place-items: center }
 .clobber-show img { width: 100%; max-width: 62rem; margin-inline: auto }
@@ -35,7 +37,7 @@ html:not([data-theme=light]) .tile a:not(:hover, :focus-visible) h2 { color: var
 .project-body { display: grid; gap: clamp(2.5rem, 5vw, 4rem) clamp(2.5rem, 7vw, 7rem); margin-top: clamp(3.5rem, 7vw, 6rem) }
 .project-body h2 { font-size: var(--h2) }
 .what { display: grid; gap: 1.9rem; margin-top: 1.75rem }
-.what h3 { color: oklch(from var(--c) var(--deep) c h) }
+.what h3 { color: var(--moon) }
 .what p { margin-top: .4rem; color: var(--soft) }
 .facts div { padding-block: .95rem; border-top: 1px solid var(--line) }
 .facts div:last-child { border-bottom: 1px solid var(--line) }
@@ -47,30 +49,30 @@ caption { text-align: left; font: 600 var(--h3)/1.25 var(--display); padding-bot
 th, td { text-align: left; padding: .85rem 1rem .85rem 0; border-top: 1px solid var(--line); font-weight: 400; vertical-align: top }
 thead th { color: var(--mist); font-size: var(--small); border-top: 0 }
 td { font: 600 1.12rem/1.45 var(--display) }
-td:nth-child(2) { color: oklch(from var(--c) var(--deep) c h); white-space: nowrap }
+td:nth-child(2) { color: var(--hl); white-space: nowrap }
 .limits { max-width: 60ch; color: var(--mist) }
 
 /* ---- The pictures ---- */
 .flow { width: 100%; height: auto; overflow: visible }
 .flow text { fill: var(--moon); font: 600 17px var(--display); text-anchor: middle }
 .flow .sub { fill: var(--mist); font: 400 14.5px var(--font) }
-.flow .svc { fill: color-mix(in oklab, var(--c) 24%, var(--pit)); stroke: color-mix(in oklab, var(--c) 50%, transparent) }
-.flow .topic { fill: none; stroke: var(--c); stroke-width: 1.5 }
-.flow .store { fill: color-mix(in oklab, var(--c) 9%, transparent); stroke: color-mix(in oklab, var(--c) 26%, transparent) }
-.flow .edge { fill: none; stroke: color-mix(in oklab, var(--c) 70%, var(--pit)); stroke-width: 1.4 }
-.flow marker path { stroke: var(--c) }
-.flow .pulse { fill: none; stroke: var(--moon); stroke-width: 3; stroke-dasharray: 10 120; stroke-dashoffset: 11; opacity: 0 }
+.flow .svc { fill: var(--dusk); stroke: rgb(var(--veil) / .38) }
+.flow .topic { fill: none; stroke: var(--hl); stroke-width: 1.5 }
+.flow .store { fill: none; stroke: rgb(var(--veil) / .22) }
+.flow .edge { fill: none; stroke: var(--mist); stroke-width: 1.4 }
+.flow marker path { stroke: var(--mist) }
+.flow .pulse { fill: none; stroke: var(--hl); stroke-width: 3; stroke-dasharray: 10 120; stroke-dashoffset: 11; opacity: 0 }
 .flow.wide { display: none }
 .flow.tall, .flow.steps { max-width: 27rem }
 
-.shell { margin: 0; padding: clamp(1.1rem, 2vw, 1.7rem); background: var(--night); box-shadow: inset 0 0 0 1px var(--line); font: clamp(.76rem, .98vw, .86rem)/1.6 var(--mono); color: #c4bcd8; white-space: pre-wrap; overflow-wrap: anywhere }
+.shell { margin: 0; padding: clamp(1.1rem, 2vw, 1.7rem); background: var(--night); box-shadow: inset 0 0 0 1px var(--line); font: clamp(.76rem, .98vw, .86rem)/1.6 var(--mono); color: #b9b9bc; white-space: pre-wrap; overflow-wrap: anywhere }
 .shell span { display: block }
 .shell .cmd { color: var(--moon); margin-top: .75em }
 .shell .cmd:first-child { margin-top: 0 }
-.shell i, .shell .note { font-style: normal; color: #978db2 }
+.shell i, .shell .note { font-style: normal; color: var(--mist) }
 .shell .note { margin-top: .75em }
-.shell .bad { color: #ff8578 }
-.shell .good { color: #8fd06a }
+.shell .bad { color: var(--red) }
+.shell .good { color: var(--moon) }
 .cart { width: 15rem; height: auto; box-shadow: 0 18px 40px -12px #000 }
 .cart-art { display: grid; gap: 1rem }
 
@@ -79,13 +81,13 @@ td:nth-child(2) { color: oklch(from var(--c) var(--deep) c h); white-space: nowr
 .split blockquote { font: 680 expanded clamp(1.25rem, 1.9vw, 1.65rem)/1.25 var(--font); letter-spacing: -.02em; max-width: 24ch; text-wrap: balance }
 .split p { color: var(--mist); margin-bottom: .6rem }
 .split .ask p { margin-bottom: .3rem }
-.split .branch p { color: oklch(from var(--c) var(--deep) c h) }
+.split .branch p { color: var(--hl) }
 .hunk { background: var(--night); box-shadow: inset 0 0 0 1px var(--line); padding: .8rem 1.1rem 1rem }
 .hunk + .hunk { margin-top: .7rem }
 .hunk figcaption { font-weight: 500; margin-bottom: .3rem }
 .hunk pre { font: clamp(.74rem, .92vw, .83rem)/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere }
-.hunk .add { color: #8fd06a }
-.hunk .del { color: #ff8578 }
+.hunk .add { color: var(--moon) }
+.hunk .del { color: var(--red) }
 .hunk.stray { box-shadow: inset 0 0 0 1.5px var(--c) }
 
 @media (min-width: 62rem) {
@@ -107,7 +109,5 @@ td:nth-child(2) { color: oklch(from var(--c) var(--deep) c h); white-space: nowr
   .numbers { grid-column: 1 }
   .limits { grid-column: 1 }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .show .flow .pulse { opacity: 1; animation: pulse 1.7s linear var(--d) 3 both }
-  @keyframes pulse { to { stroke-dashoffset: -101 } }
-}
+html:not(.still) .show .flow .pulse { opacity: 1; animation: pulse 1.7s linear var(--d) 3 both }
+@keyframes pulse { to { stroke-dashoffset: -101 } }

@@ -9,8 +9,8 @@ export function mount(root) {
   const $ = s => root.querySelector(s)
   const box = $('.oss-chart'), filters = $('.oss-filter'), more = $('.oss-more')
   if (!box) return
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-  let data = snapshot, filter = 'all', expanded = false
+  const still = document.documentElement.classList.contains('still')
+  let data = snapshot, filter = 'merged', expanded = false
   let lanes = [], dots = [], svg, hit, active = null, running = 0, rainAt = 0, ripple = 0
 
   const tip = document.createElement('div')
@@ -38,7 +38,7 @@ export function mount(root) {
     show(null)
   }
 
-  const visible = d => filter === 'reviewed' ? d.theirs : !d.theirs && (filter === 'all' || d.pr.state === filter)
+  const visible = d => d.theirs === (filter === 'reviewed')
 
   function show(d, fromKeys) {
     if (d === active && d) return
@@ -167,13 +167,13 @@ export function mount(root) {
   }
 
   async function refresh() {
-    const saved = sessionStorage.getItem('oss')
+    const saved = sessionStorage.getItem('oss-2')
     if (saved) return update(JSON.parse(saved))
     // shortcut: reads the 100 most recently changed of each; older changes wait for the next snapshot, so run tools/sync-oss.mjs now and then
     const [mine, reviewed] = await Promise.all([search(QUERIES.authored), search(QUERIES.reviewed)])
     const fresh = { updated: new Date().toISOString(), authored: merge(data.authored, mine.prs), reviewed: merge(data.reviewed, reviewed.prs) }
     update(fresh)
-    sessionStorage.setItem('oss', JSON.stringify(fresh))
+    sessionStorage.setItem('oss-2', JSON.stringify(fresh))
   }
 
   box.classList.add('oss-live')

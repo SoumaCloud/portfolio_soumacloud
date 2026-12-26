@@ -26,7 +26,7 @@ export function tick(g, dt, random = Math.random) {
   g.items = g.items.filter(b => {
     b.vy += GRAVITY * d; b.x += b.vx * d; b.y += b.vy * d; b.r += b.spin * d
     if (b.vy < 0 || b.y < 1 + SIZE) return true
-    if (b.kind === 'bug') { g.lives--; events.push({ kind: 'miss', x: b.x }) }
+    if (b.kind === 'bug') { g.lives = Math.max(0, g.lives - 1); events.push({ kind: 'miss', x: b.x }) }
     return false
   })
   g.over = g.lives <= 0
